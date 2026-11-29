@@ -18,6 +18,7 @@
     ipv4 = {
       method = "manual";
       address1 = "10.0.0.10/16,10.0.0.1";
+      dns = "10.0.0.1;";
     };
     ipv6.method = "auto";
   };
@@ -35,8 +36,6 @@
   # };
 
   environment.systemPackages = with pkgs; [tailscale];
-
-  networking.nameservers = ["1.1.1.1" "8.8.8.8"];
 
   networking.hostFiles = [/secrets/seedbox_host];
 
