@@ -7,6 +7,7 @@
     ./hardware.nix
     ./services
 
+    ./alerts.nix
     ./bootloader.nix
     ./borg.nix
     ./filesystems.nix

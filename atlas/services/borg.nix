@@ -7,6 +7,7 @@
       };
       repo = "/storage-pool/backups/borg/influxdb";
       compression = "auto,zstd";
+      environment.BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK = "yes";
       startAt = "daily";
     };
   };
