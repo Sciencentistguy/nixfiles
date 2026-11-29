@@ -7,6 +7,21 @@
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
   networking.hostId = "d2ba5a8d";
 
+  # Static address so the router's UDP 41641 port forward for tailscale stays valid
+  networking.networkmanager.ensureProfiles.profiles.lan = {
+    connection = {
+      id = "lan";
+      type = "ethernet";
+      interface-name = "enp0s31f6";
+      autoconnect-priority = 100;
+    };
+    ipv4 = {
+      method = "manual";
+      address1 = "10.0.0.10/16,10.0.0.1";
+    };
+    ipv6.method = "auto";
+  };
+
   services.openssh.enable = true;
   services.tailscale.enable = true;
 
