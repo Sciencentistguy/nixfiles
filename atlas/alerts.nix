@@ -29,7 +29,6 @@ in {
   };
 
   systemd.services."archive-gdrive-sync".onFailure = onFailure;
-  systemd.services."borgbackup-job-influxdb".onFailure = onFailure;
   systemd.services."zfs-scrub".onFailure = onFailure;
 
   services.zfs.autoScrub = {

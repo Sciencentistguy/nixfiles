@@ -2,7 +2,6 @@
   imports = [
     ./awair
     ./backup
-    ./borg.nix
     ./docker.nix
     #./gitea.nix
     ./jellyfin.nix
