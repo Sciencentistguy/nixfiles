@@ -1,5 +1,6 @@
 ## General
 - Interpret the keywords "MUST", "SHOULD", "MAY" and their variants as described in RFC 2119.
+- Write prose with British spellings (e.g. colour, behaviour, initialise) and the Oxford comma.
 - Use inclusive language (primary/secondary, allowlist/blocklist). Git branches are the exception: prefer `master` over `main`.
 - The shell is zsh, not bash.
 - Prefer modern tools (`rg` over `grep`, `fd` over `find`, etc).
