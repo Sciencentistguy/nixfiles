@@ -11,7 +11,10 @@ in {
     enableDefaultConfig = false;
 
     settings = {
-      "*".Compression = false;
+      "*" = {
+        Compression = false;
+        SendEnv = "LANG LC_*";
+      };
 
       "forgejo.axolotl-shark.ts.net".IdentityFile = "~/.ssh/github";
       "github.com".IdentityFile = "~/.ssh/github";
