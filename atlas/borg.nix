@@ -33,7 +33,7 @@
         };
       };
     };
-    home.packages = with pkgs; [rclone];
+    home.packages = with pkgs; [borgbackup rclone];
     programs.zsh = {
       enable = true;
       autosuggestion.enable = true;
