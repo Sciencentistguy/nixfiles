@@ -10,7 +10,20 @@ in {
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
-    wireplumber.enable = true;
+    wireplumber = {
+      enable = true;
+      extraScripts."restore-dsp-mode.lua" = builtins.readFile ./wireplumber/restore-dsp-mode.lua;
+      extraConfig."90-restore-dsp-mode" = {
+        "wireplumber.components" = [
+          {
+            name = "restore-dsp-mode.lua";
+            type = "script/lua";
+            provides = "custom.restore-dsp-mode";
+          }
+        ];
+        "wireplumber.profiles".main."custom.restore-dsp-mode" = "required";
+      };
+    };
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
