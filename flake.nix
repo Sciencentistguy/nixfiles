@@ -20,6 +20,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Private modules (patched packages, host overrides) kept out of this public repo
+    unpublishedModules = {
+      # Absolute: relative inputs resolve inside the copied flake source
+      url = "path:/home/jamie/Git/unpublished-modules";
+    };
+
     # Packages
     beets-file-info = {
       url = "github:Sciencentistguy/beets-file-info";
@@ -313,11 +319,6 @@
     // (flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
       pkgsUnfree = inputs.nixpkgs-unfree.legacyPackages.${system};
-      # VueScan links against GTK2 directly, which nixpkgs now marks as broken
-      pkgsGtk2 = import nixpkgs {
-        inherit system;
-        config.problems.handlers."gtk+".broken = "warn";
-      };
     in {
       packages = rec {
         extract = pkgsUnfree.callPackage ./packages/extract {};
@@ -328,8 +329,6 @@
         apple-cursor-theme = pkgs.callPackage ./packages/apple-cursor-theme {};
         update-music-library = pkgs.callPackage ./packages/update-music-library {};
         asp = pkgs.callPackage ./packages/asp {};
-        vuescan-unwrapped = pkgsGtk2.callPackage ./packages/vuescan/unwrapped.nix {};
-        vuescan = pkgsGtk2.callPackage ./packages/vuescan/wrapper.nix {inherit vuescan-unwrapped;};
         minecraft-prometheus-exporter = pkgs.callPackage ./packages/minecraft-prometheus-exporter {};
         adobe-dcp-camera-profiles = pkgs.callPackage ./packages/adobe-dcp-camera-profiles {};
         helium-bin = pkgs.callPackage ./packages/helium-bin {};

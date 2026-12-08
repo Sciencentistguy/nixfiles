@@ -843,6 +843,7 @@
         "rmdirall": "rmdirall",
         "rust-nix-shell": "rust-nix-shell",
         "susbot": "susbot",
+        "unpublishedModules": "unpublishedModules",
         "videoconverter": "videoconverter",
         "vkdt": "vkdt"
       }
@@ -1114,6 +1115,18 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "unpublishedModules": {
+      "locked": {
+        "lastModified": 1796758850,
+        "narHash": "sha256-Sv/GWxueiA0ksZi4yiQ0bRejYqpy8g1b7vhc118e2oc=",
+        "path": "/home/jamie/Git/unpublished-modules",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/jamie/Git/unpublished-modules",
+        "type": "path"
       }
     },
     "utils": {

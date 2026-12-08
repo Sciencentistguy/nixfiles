@@ -1,9 +1,12 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }: {
   imports = [
+    inputs.unpublishedModules.nixosModules.vuescan
+
     ./hardware.nix
 
     ./audio.nix
