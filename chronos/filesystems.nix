@@ -43,13 +43,13 @@
       fsType = "nfs";
       options = ["noauto" "x-systemd.automount" "nofail" "x-systemd.device-timeout=15s"];
     };
-    "/nix/var/nix/builds" = {
-      device = "tmpfs";
-      fsType = "tmpfs";
-      options = [
-        "mode=700"
-      ];
-    };
+    # "/nix/var/nix/builds" = {
+    #   device = "tmpfs";
+    #   fsType = "tmpfs";
+    #   options = [
+    #     "mode=700"
+    #   ];
+    # };
   };
 
   # Stop user sessions before the network filesystems (and tailscale they rely on) go away,
