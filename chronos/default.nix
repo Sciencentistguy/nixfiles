@@ -15,7 +15,6 @@
     ./docker.nix
     ./filesystems.nix
     ./fonts.nix
-    ./gnome
     ./gpg.nix
     ./graphics.nix
     ./i18n.nix

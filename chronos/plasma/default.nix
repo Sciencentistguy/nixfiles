@@ -1,11 +1,17 @@
 {
   pkgs,
-  lib,
+  flakePkgs,
   ...
 }: {
-  # Installed alongside GNOME so either session can be picked from GDM
   services.desktopManager.plasma6.enable = true;
+  services.displayManager.plasma-login-manager.enable = true;
 
-  # Both GNOME and Plasma provide an SSH askpass helper
-  programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+  environment.variables.NIXOS_OZONE_WL = "1"; # run Electron/Chromium apps natively on Wayland
+
+  systemd.targets.sleep.enable = false;
+  systemd.targets.suspend.enable = false;
+  systemd.targets.hibernate.enable = false;
+  systemd.targets.hybrid-sleep.enable = false;
+
+  environment.systemPackages = [flakePkgs.apple-cursor-theme];
 }
