@@ -2,7 +2,13 @@
   pkgs,
   flakePkgs,
   ...
-}: {
+}: let
+  nvidiaVaapiEnv = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    NVD_BACKEND = "direct";
+    MOZ_DISABLE_RDD_SANDBOX = "1";
+  };
+in {
   programs.firefox = {
     enable = true;
     configPath = ".mozilla/firefox"; # explicitly use old default behaviour
@@ -19,12 +25,10 @@
     };
   };
 
-  # nvidia-vaapi-driver needs these, and can't run inside Firefox's RDD sandbox
-  home.sessionVariables = {
-    LIBVA_DRIVER_NAME = "nvidia";
-    NVD_BACKEND = "direct";
-    MOZ_DISABLE_RDD_SANDBOX = "1";
-  };
+  # nvidia-vaapi-driver needs these, and can't run inside Firefox's RDD sandbox.
+  # systemd.user covers the graphical session; sessionVariables covers shells.
+  home.sessionVariables = nvidiaVaapiEnv;
+  systemd.user.sessionVariables = nvidiaVaapiEnv;
 
   home.packages = [pkgs.google-chrome flakePkgs.helium];
 }
