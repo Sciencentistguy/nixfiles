@@ -14,4 +14,18 @@
   systemd.targets.hybrid-sleep.enable = false;
 
   environment.systemPackages = [flakePkgs.apple-cursor-theme];
+
+  # Session restore is off and Discover can't update a Nix system; both also race KWin at login
+  home-manager.users.jamie.xdg.configFile = builtins.listToAttrs (map (name: {
+      name = "autostart/${name}.desktop";
+      value.text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=${name}
+        Hidden=true
+      '';
+    }) [
+      "org.kde.discover.notifier"
+      "org.kde.plasma-fallback-session-restore"
+    ]);
 }
