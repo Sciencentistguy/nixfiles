@@ -1,10 +1,10 @@
 {stdenvNoCC}:
 stdenvNoCC.mkDerivation {
   pname = "vuescan";
-  version = "9.8.26";
+  version = "9.8.60";
   src = fetchTarball {
     url = "https://www.hamrick.com/files/vuex6498.tgz";
-    sha256 = "12gjjkw3cnn9bfwmn48r3cw73wpbcwpzwwj21s1rdvgsdh0w99dq";
+    hash = "sha256-Nm/smMthHkhXFva7qczJEsuHUkExoEhfghKaxaNTXlY=";
   };
   dontBuild = true;
   installPhase = ''
