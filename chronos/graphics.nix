@@ -19,7 +19,7 @@
     ];
   };
 
-  hardware.nvidia.open = false;
+  hardware.nvidia.open = true;
 
   hardware.nvidia.powerManagement.enable = true;
   # Optional but recommended for newer drivers:
