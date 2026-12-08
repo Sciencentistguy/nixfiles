@@ -17,6 +17,7 @@
     ./graphics.nix
     ./i18n.nix
     ./kernel.nix
+    ./memory.nix
     ./mouse.nix
     ./networking.nix
     ./nix.nix
