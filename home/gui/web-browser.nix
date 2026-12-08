@@ -13,6 +13,8 @@
         # gfxInfo blocklists VA-API on NVIDIA; override it
         "media.ffmpeg.vaapi.enabled" = true;
         "media.hardware-video-decoding.force-enabled" = true;
+        # follow the compositor's per-monitor scale instead of a fixed factor
+        "layout.css.devPixelsPerPx" = "-1.0";
       };
     };
   };
