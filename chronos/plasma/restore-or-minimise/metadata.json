@@ -1,0 +1,10 @@
+{
+  "KPlugin": {
+    "Id": "restoreorminimise",
+    "Name": "Restore or minimise",
+    "Description": "Meta+Down restores a maximised or tiled window, and minimises it otherwise",
+    "License": "MPL-2.0"
+  },
+  "X-Plasma-API": "javascript",
+  "KPackageStructure": "KWin/Script"
+}
