@@ -22,7 +22,7 @@
     fex =
       if isDarwin
       then "open ."
-      else "nautilus . 2>/dev/null";
+      else "dolphin . 2>/dev/null";
     ffmpeg = "ffmpeg -hide_banner";
     ffplay = "ffplay -hide_banner";
     ffprobe = "ffprobe -hide_banner";
