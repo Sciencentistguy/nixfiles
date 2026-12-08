@@ -30,6 +30,7 @@
     ]
     ++ lib.optionals (systemName == "chronos") [
       pkgs.audacity
+      pkgs.open-in-mpv
     ];
 
   # ffmpeg nnedi filter needs weights downloaded separately
