@@ -14,6 +14,7 @@
       set -g extended-keys on # distinguish shift-enter from enter for claude-code
       set -g extended-keys-format csi-u
       set -as terminal-features ',alacritty*:extkeys'
+      set -as terminal-features ',xterm-kitty:extkeys'
     '';
     historyLimit = 1000000;
     plugins = [

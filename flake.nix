@@ -245,6 +245,7 @@
 
                   # gui
                   ./home/gui/alacritty.nix
+                  ./home/gui/kitty.nix
                   ./home/gui/discord
                   ./home/gui/dolby-reference-player.nix
                   ./home/gui/dolhin-emu.nix
