@@ -22,6 +22,7 @@
     ./networking.nix
     ./nix.nix
     ./ollama.nix
+    ./plasma
     ./steam.nix
     ./sudo.nix
     ./time.nix
