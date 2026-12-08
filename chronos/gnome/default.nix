@@ -58,7 +58,6 @@
   ];
 
   environment.variables = {
-    WAYLAND_DISPLAY = "wayland-0"; # Explicitly set if GNOME fails to export it
     NIXOS_OZONE_WL = "1"; # Helps many other apps (Electron/Chromium) use Wayland
     # XWayland/FHS apps (e.g. Steam) don't see the GNOME cursor setting
     XCURSOR_THEME = "macOSMonterey";
