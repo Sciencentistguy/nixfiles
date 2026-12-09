@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{...}: {
   programs.kitty = {
     enable = true;
     font = {
@@ -47,14 +47,5 @@
     keybindings = {
       "shift+insert" = "paste_from_clipboard";
     };
-  };
-
-  # kitty has no config option to pin the window title, only a launch flag
-  xdg.desktopEntries.kitty = {
-    name = "kitty";
-    genericName = "Terminal emulator";
-    exec = "${pkgs.kitty}/bin/kitty --title Terminal";
-    icon = "kitty";
-    categories = ["System" "TerminalEmulator"];
   };
 }
