@@ -15,6 +15,7 @@ in {
           hash = "sha256-JOaIqnsOgbN01SDEu1A5tf57KJWN5mD98qFo5+UwrxY=";
         })
       ];
+    patchFlags = ["-p1" "--no-backup-if-mismatch"];
     doCheck = false;
   });
   programs.starship.enable = true;
