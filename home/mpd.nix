@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   config,
   ...
 }: let
@@ -52,13 +53,18 @@ in {
 
   programs.ncmpcpp.enable = true;
   programs.ncmpcpp.package =
-    (pkgs.ncmpcpp.overrideAttrs (_: {
+    (pkgs.ncmpcpp.overrideAttrs (old: {
       src = pkgs.fetchFromGitHub {
         owner = "Sciencentistguy";
         repo = "ncmpcpp";
         rev = "media-library-faster-album-listing";
         sha256 = "sha256-/eI2hfThwZLfNwWKjPaeQJTSoZkc1FSPH4gEGB5zgJE=";
       };
+      # nixpkgs backports upstream commit 10718bb as a patch, but the fork
+      # already contains it, so applying it again fails
+      patches = builtins.filter (
+        patch: !lib.hasSuffix "10718bbfb69ad54d54324d3e4e86514815d4245c.patch" (toString patch)
+      ) (old.patches or [ ]);
     })).override {
       visualizerSupport = true;
     };
