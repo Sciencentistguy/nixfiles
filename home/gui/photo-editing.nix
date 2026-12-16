@@ -25,6 +25,9 @@ in {
       src = inputs.darktable;
       # the version can't be derived from git, as the flake input has no .git directory
       cmakeFlags = old.cmakeFlags ++ ["-DPROJECT_VERSION=5.8.0"];
+      # Wayland colour management needs these, or cmake silently disables it
+      nativeBuildInputs = old.nativeBuildInputs ++ [pkgs.wayland-scanner];
+      buildInputs = old.buildInputs ++ [pkgs.wayland];
       doInstallCheck = false;
       # rawspeed is vendored in a subdirectory, so its patches need their own strip root
       postPatch =

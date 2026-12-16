@@ -25,6 +25,7 @@
     ./nix.nix
     ./ollama.nix
     ./plasma
+    ./sdr.nix
     ./steam.nix
     ./sudo.nix
     ./time.nix
