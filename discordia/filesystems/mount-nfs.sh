@@ -22,11 +22,11 @@ if [ "${1:-}" = "--remote" ]; then
 fi
 
 if [ "$MODE" = "local" ]; then
-  NFS_SERVER_IP="10.0.253.102"
+  NFS_SERVER_IP="10.0.253.1"
 else
-  NFS_SERVER_IP=$(tailscale ip -1 fileserver)
+  NFS_SERVER_IP=$(tailscale ip -1 shiva)
   if [ -z "$NFS_SERVER_IP" ]; then
-    echo "Could not get Tailscale IP for fileserver." >&2
+    echo "Could not get Tailscale IP for shiva." >&2
     exit 1
   fi
 fi
@@ -36,7 +36,7 @@ echo "Using NFS server IP: '$NFS_SERVER_IP'"
 for name in ingest photos media; do
   sudo mkdir -p /Volumes/$name
   sleep 0.2
-  sudo mount -o resvport,rw,noowners -t nfs $NFS_SERVER_IP:/share/$name /Volumes/$name
+  sudo mount -o resvport,rw,noowners -t nfs $NFS_SERVER_IP:/storage/$name /Volumes/$name
   echo "Mounted /Volumes/$name"
   # check if the mount was successful
   if mount | grep -q "on /Volumes/$name "; then
