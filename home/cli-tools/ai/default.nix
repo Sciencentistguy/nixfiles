@@ -9,6 +9,17 @@
     "GIT_CONFIG_KEY_0" = "user.signingkey";
     "GIT_CONFIG_VALUE_0" = "688D322814AF66F4707E7D3A61DED248F873842E";
   };
+
+  wrapWithGitSigning = pkg: bin:
+    pkgs.symlinkJoin {
+      inherit (pkg) name version meta;
+      paths = [pkg];
+      nativeBuildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/${bin} \
+          ${lib.concatStringsSep " " (lib.mapAttrsToList (name: value: "--set ${name} ${lib.escapeShellArg value}") gitSigningEnv)}
+      '';
+    };
 in {
   home.file."${config.programs.claude-code.configDir}/keybindings.json".text = builtins.toJSON {
     "$schema" = "https://www.schemastore.org/claude-code-keybindings.json";
@@ -36,16 +47,13 @@ in {
 
   programs.pi-coding-agent = {
     enable = true;
-    package = pkgs.symlinkJoin {
-      inherit (pkgs.pi-coding-agent) name version meta;
-      paths = [pkgs.pi-coding-agent];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        wrapProgram $out/bin/pi \
-          ${lib.concatStringsSep " " (lib.mapAttrsToList (name: value: "--set ${name} ${lib.escapeShellArg value}") gitSigningEnv)}
-      '';
-    };
+    package = wrapWithGitSigning pkgs.pi-coding-agent "pi";
     extraPackages = import ./runtime-tools.nix pkgs;
     context = ./CLAUDE.md;
+  };
+
+  programs.antigravity-cli = {
+    enable = true;
+    package = wrapWithGitSigning pkgs.antigravity-cli "agy";
   };
 }
