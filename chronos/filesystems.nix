@@ -24,22 +24,22 @@
     };
     # nfs
     "/ingest" = {
-      device = "fileserver.axolotl-shark.ts.net:/share/ingest";
+      device = "shiva.axolotl-shark.ts.net:/storage/ingest";
       fsType = "nfs";
       options = ["noauto" "x-systemd.automount" "nofail" "x-systemd.device-timeout=15s"];
     };
     "/photos" = {
-      device = "fileserver.axolotl-shark.ts.net:/share/photos";
+      device = "shiva.axolotl-shark.ts.net:/storage/photos";
       fsType = "nfs";
       options = ["noauto" "x-systemd.automount" "nofail" "x-systemd.device-timeout=15s"];
     };
     "/media" = {
-      device = "fileserver.axolotl-shark.ts.net:/share/media";
+      device = "shiva.axolotl-shark.ts.net:/storage/media";
       fsType = "nfs";
       options = ["noauto" "x-systemd.automount" "nofail" "x-systemd.device-timeout=15s"];
     };
     "/data" = {
-      device = "fileserver.axolotl-shark.ts.net:/share/data";
+      device = "shiva.axolotl-shark.ts.net:/storage/data";
       fsType = "nfs";
       options = ["noauto" "x-systemd.automount" "nofail" "x-systemd.device-timeout=15s"];
     };
