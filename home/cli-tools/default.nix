@@ -6,6 +6,7 @@
     ./bat.nix
     ./borg.nix
     ./btop.nix
+    ./bws.nix
     ./bulkrename.nix
     ./clipboard.nix
     ./comma.nix
