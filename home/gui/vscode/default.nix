@@ -111,6 +111,7 @@ in {
         "haskell.serverExecutablePath" = "${pkgs.haskell-language-server}/bin/haskell-language-server-wrapper";
         "files.autoSave" = "onFocusChange";
         "python.analysis.typeCheckingMode" = "strict";
+        "chat.disableAIFeatures" = true;
       };
     };
   };
