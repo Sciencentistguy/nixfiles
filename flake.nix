@@ -304,6 +304,7 @@
                   ./home/dev
 
                   ./home/gui/alacritty.nix
+                  ./home/gui/kitty.nix
                 ];
               };
 
