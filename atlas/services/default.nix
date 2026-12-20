@@ -1,5 +1,6 @@
 {...}: {
   imports = [
+    ./alloy.nix
     ./awair
     ./backup
     ./docker.nix
