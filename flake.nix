@@ -125,7 +125,8 @@
     };
     homeManagerStateVersion = "22.05";
     flakePkgs' = system: let
-      packageInputs = builtins.filter (v: v ? packages && v.packages ? ${system}) (nixpkgs.lib.attrValues inputs ++ [self]);
+      # unpublishedModules only exists on Linux hosts and provides no packages
+      packageInputs = builtins.filter (v: v ? packages && v.packages ? ${system}) (nixpkgs.lib.attrValues (removeAttrs inputs ["unpublishedModules"]) ++ [self]);
     in
       nixpkgs.lib.foldl' (acc: v: acc // v.packages.${system}) {} packageInputs;
   in
