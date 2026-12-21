@@ -328,7 +328,11 @@
     // (flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
       pkgsUnfree = inputs.nixpkgs-unfree.legacyPackages.${system};
+      pkgsAllowUnfree = import nixpkgs ({inherit system;} // nixpkgsConfig);
     in {
+      # `nix run activeconfig#<package>` works for unfree packages
+      legacyPackages = pkgsAllowUnfree;
+
       packages = rec {
         extract = pkgsUnfree.callPackage ./packages/extract {};
         sherlock = pkgs.callPackage ./packages/sherlock {};
@@ -341,7 +345,7 @@
         minecraft-prometheus-exporter = pkgs.callPackage ./packages/minecraft-prometheus-exporter {};
         adobe-dcp-camera-profiles = pkgs.callPackage ./packages/adobe-dcp-camera-profiles {};
         helium-bin = pkgs.callPackage ./packages/helium-bin {};
-        linuxPackagesForArch = pkgs.callPackage ./packages/linux-opt {};
+        linuxPackagesForArch = pkgsAllowUnfree.callPackage ./packages/linux-opt {};
       };
     }));
 }
