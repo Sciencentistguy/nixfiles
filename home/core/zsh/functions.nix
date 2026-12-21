@@ -19,10 +19,6 @@
       exec zsh
     '';
 
-    imgpaste = ''
-      ${pkgs.xclip}/bin/xclip -t image/png -o >"$1"
-    '';
-
     ffcompare = ''
       ffplay "$1" &
       ffplay "$2"

@@ -29,6 +29,9 @@ in {
   home-manager.users.jamie.zsh.functions = {
     borderless = setClickedWindowState "--add NO_BORDER";
     borderless-undo = setClickedWindowState "--remove NO_BORDER";
+    imgpaste = ''
+      ${pkgs.wl-clipboard}/bin/wl-paste --type image/png >"$1"
+    '';
   };
 
   home-manager.users.jamie.xdg.configFile = builtins.listToAttrs (map (name: {
