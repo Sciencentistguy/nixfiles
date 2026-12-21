@@ -8,6 +8,7 @@
   default-env = {
     RUST_BACKTRACE = "1";
     EDITOR = "nvim";
+    NIXPKGS_ALLOW_UNFREE = "1";
     VISUAL = "nvim";
     FZF_DEFAULT_COMMAND = lib.escapeShellArg "rg --files";
   };
