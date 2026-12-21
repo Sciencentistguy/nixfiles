@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  flakePkgs,
+  pkgs,
+  ...
+}: {
   services.ollama = {
     enable = true;
     package = pkgs.ollama-vulkan;
@@ -10,5 +14,5 @@
     };
   };
 
-  environment.systemPackages = [pkgs.codex];
+  environment.systemPackages = [flakePkgs.llm-agents.codex];
 }

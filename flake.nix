@@ -87,6 +87,10 @@
       url = "github:oxalica/nil";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-minecraft = {
       url = "github:Infinidoge/nix-minecraft";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -125,10 +129,12 @@
     };
     homeManagerStateVersion = "22.05";
     flakePkgs' = system: let
-      # unpublishedModules only exists on Linux hosts and provides no packages
-      packageInputs = builtins.filter (v: v ? packages && v.packages ? ${system}) (nixpkgs.lib.attrValues (removeAttrs inputs ["unpublishedModules"]) ++ [self]);
+      # unpublishedModules only exists on Linux hosts and provides no packages;
+      # llm-agents is namespaced, so its many packages can't shadow others
+      packageInputs = builtins.filter (v: v ? packages && v.packages ? ${system}) (nixpkgs.lib.attrValues (removeAttrs inputs ["unpublishedModules" "llm-agents"]) ++ [self]);
     in
-      nixpkgs.lib.foldl' (acc: v: acc // v.packages.${system}) {} packageInputs;
+      nixpkgs.lib.foldl' (acc: v: acc // v.packages.${system}) {} packageInputs
+      // {llm-agents = inputs.llm-agents.packages.${system};};
   in
     {
       # Atlas - Server

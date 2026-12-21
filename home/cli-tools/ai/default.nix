@@ -1,5 +1,6 @@
 {
   config,
+  flakePkgs,
   lib,
   pkgs,
   ...
@@ -34,7 +35,7 @@ in {
 
   programs.claude-code = {
     enable = true;
-    package = pkgs.callPackage ./claude-wrapper.nix {};
+    package = pkgs.callPackage ./claude-wrapper.nix {inherit (flakePkgs.llm-agents) claude-code;};
     context = ./CLAUDE.md;
     mutableSettings = true;
     settings = {
@@ -47,13 +48,13 @@ in {
 
   programs.pi-coding-agent = {
     enable = true;
-    package = wrapWithGitSigning pkgs.pi-coding-agent "pi";
+    package = wrapWithGitSigning flakePkgs.llm-agents.pi "pi";
     extraPackages = import ./runtime-tools.nix pkgs;
     context = ./CLAUDE.md;
   };
 
   programs.antigravity-cli = {
     enable = true;
-    package = wrapWithGitSigning pkgs.antigravity-cli "agy";
+    package = wrapWithGitSigning flakePkgs.llm-agents.antigravity-cli "agy";
   };
 }
