@@ -88,8 +88,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents = {
+      # Not following our nixpkgs: cache.numtide.com only has builds made
+      # against the nixpkgs that llm-agents pins, so following ours would miss
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-minecraft = {
       url = "github:Infinidoge/nix-minecraft";
@@ -149,6 +150,7 @@
         };
         modules = [
           ./atlas
+          ./nixos/llm-agents-cache.nix
           ./nixos/tailscale-switch-inhibitor.nix
           home-manager.nixosModules.home-manager
           inputs.agenix.nixosModules.age
@@ -191,6 +193,7 @@
         };
         modules = [
           ./hercules
+          ./nixos/llm-agents-cache.nix
           ./nixos/tailscale-switch-inhibitor.nix
           home-manager.nixosModules.home-manager
           inputs.reel.nixosModules.default
@@ -230,6 +233,7 @@
         };
         modules = [
           ./chronos
+          ./nixos/llm-agents-cache.nix
           ./nixos/tailscale-switch-inhibitor.nix
           home-manager.nixosModules.home-manager
           inputs.agenix.nixosModules.age
@@ -287,6 +291,7 @@
         };
         modules = [
           ./discordia
+          ./nixos/llm-agents-cache.nix
 
           home-manager.darwinModules.home-manager
 
