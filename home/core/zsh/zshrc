@@ -79,6 +79,13 @@ _atuin_history_step() {
         _atuin_prefix=$BUFFER
         _atuin_offset=-1
     fi
+    if (( dir > 0 )) && [[ $LBUFFER == *$'\n'* ]]; then
+        zle up-line
+        return
+    elif (( dir < 0 )) && [[ $RBUFFER == *$'\n'* ]]; then
+        zle down-line
+        return
+    fi
     (( _atuin_offset += dir ))
     if (( _atuin_offset < 0 )); then
         _atuin_offset=-1
