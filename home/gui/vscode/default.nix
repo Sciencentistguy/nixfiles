@@ -57,7 +57,7 @@ in {
         "editor.renderWhitespace" = "trailing";
         "editor.rulers" = [100];
         "extensions.autoCheckUpdates" = false;
-        "extensions.autoUpdate" = false;
+        "extensions.autoUpdate" = "off";
         "files.autoGuessEncoding" = true;
         "keyboard.dispatch" = "keyCode";
         "telemetry.telemetryLevel" = "off";
@@ -111,7 +111,11 @@ in {
         "haskell.serverExecutablePath" = "${pkgs.haskell-language-server}/bin/haskell-language-server-wrapper";
         "files.autoSave" = "onFocusChange";
         "python.analysis.typeCheckingMode" = "strict";
+
+        # AI
         "chat.disableAIFeatures" = true;
+        "claudeCode.newLook" = true;
+        "claudeCode.useTerminal" = true;
       };
     };
   };
