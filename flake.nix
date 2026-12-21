@@ -336,7 +336,7 @@
       pkgsAllowUnfree = import nixpkgs ({inherit system;} // nixpkgsConfig);
     in {
       # `nix run activeconfig#<package>` works for unfree packages
-      legacyPackages = pkgsAllowUnfree;
+      legacyPackages = pkgsAllowUnfree // {flakePkgs = flakePkgs' system;};
 
       packages = rec {
         extract = pkgsUnfree.callPackage ./packages/extract {};
