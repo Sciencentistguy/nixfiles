@@ -32,12 +32,6 @@
       watch -n0.1 'grep "^[c]pu MHz" /proc/cpuinfo | sort -r'
     '';
 
-    git-pull-all = ''
-      for branch in $(git branch --all | grep '^\s*remotes' | grep -E --invert-match '(:?HEAD|master)$'); do
-          git branch --track "''${branch##*/}" "$branch"
-      done
-    '';
-
     sudo-command-line = ''
       [[ -z $BUFFER ]] && zle up-history
       if [[ $BUFFER == sudo\ * ]]; then

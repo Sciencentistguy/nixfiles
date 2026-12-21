@@ -27,7 +27,6 @@
     ffplay = "ffplay -hide_banner";
     ffprobe = "ffprobe -hide_banner";
     gdd = "git -c diff.external=difft diff";
-    gla = "git-pull-all";
     less = "less -R";
     mc = "make clean";
     mkdir = "mkdir -p";
