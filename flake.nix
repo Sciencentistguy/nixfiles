@@ -83,6 +83,10 @@
       url = "github:hanatos/vkdt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zsh-nvim = {
+      url = "github:Sciencentistguy/zsh-nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nil = {
       url = "github:oxalica/nil";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -110,16 +110,8 @@ _atuin_down() { _atuin_history_step -1 }
 zle -N _atuin_up
 zle -N _atuin_down
 
-function zvm_after_init() {
-    zvm_bindkey viins '^R' atuin-search-viins
-    zvm_bindkey vicmd '^R' atuin-search-vicmd
-}
-
-zvm_after_init_commands+=(
-    "bindkey '^[[A' _atuin_up"
-    "bindkey '^[[B' _atuin_down"
-    "bindkey '^[OH' beginning-of-line"
-    "bindkey '^[OF' end-of-line"
-    "bindkey '^[[H' beginning-of-line"
-    "bindkey '^[[F' end-of-line"
-)
+# Terminals send the second form in application cursor mode
+bindkey -M viins '^[[A' _atuin_up
+bindkey -M viins '^[OA' _atuin_up
+bindkey -M viins '^[[B' _atuin_down
+bindkey -M viins '^[OB' _atuin_down

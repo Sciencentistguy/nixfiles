@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
@@ -10,10 +11,10 @@
     zsh-autosuggestions = {
       file = "${zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh";
     };
-    zsh-vi-mode = {
-      file = "${zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh";
-      after = ''
-        bindkey -r '^R'
+    zsh-nvim = {
+      file = "${inputs.zsh-nvim.packages.${stdenv.hostPlatform.system}.default}/share/zsh-nvim/zsh-nvim.plugin.zsh";
+      before = ''
+        ZSH_NVIM_NORMAL_KEYS=('^R')
       '';
     };
 
@@ -90,7 +91,7 @@
   loadOrder = [
     "command-not-found"
     "globalias"
-    "zsh-vi-mode"
+    "zsh-nvim"
     "zsh-autosuggestions"
     "zsh-syntax-highlighting"
   ];

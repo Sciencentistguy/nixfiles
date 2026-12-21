@@ -933,7 +933,8 @@
         "susbot": "susbot",
         "unpublishedModules": "unpublishedModules",
         "videoconverter": "videoconverter",
-        "vkdt": "vkdt"
+        "vkdt": "vkdt",
+        "zsh-nvim": "zsh-nvim"
       }
     },
     "rust-analyzer-src": {
@@ -1291,6 +1292,26 @@
       "original": {
         "owner": "hanatos",
         "repo": "vkdt",
+        "type": "github"
+      }
+    },
+    "zsh-nvim": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797896389,
+        "narHash": "sha256-xBo41MPYJOf0uSWOMSAsfdrvzdcT7hP2DePlA2hXviA=",
+        "owner": "Sciencentistguy",
+        "repo": "zsh-nvim",
+        "rev": "6d709d7bdfe88cbfd8508580e8689d844deb0cbf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sciencentistguy",
+        "repo": "zsh-nvim",
         "type": "github"
       }
     }
