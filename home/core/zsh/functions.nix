@@ -23,14 +23,6 @@
       ${pkgs.xclip}/bin/xclip -t image/png -o >"$1"
     '';
 
-    borderless = ''
-      xprop -f _MOTIF_WM_HINTS 32c -set _MOTIF_WM_HINTS "0x2, 0x0, 0x0, 0x0, 0x0"
-    '';
-
-    borderless-undo = ''
-      xprop -f _MOTIF_WM_HINTS 32c -set _MOTIF_WM_HINTS "0x2, 0x0, 0x1, 0x0, 0x0"
-    '';
-
     ffcompare = ''
       ffplay "$1" &
       ffplay "$2"

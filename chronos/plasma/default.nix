@@ -2,7 +2,15 @@
   pkgs,
   flakePkgs,
   ...
-}: {
+}: let
+  # KWin turns the cursor into a crosshair and reports the window that gets clicked
+  setClickedWindowState = args: ''
+    local uuid
+    uuid=$(${pkgs.kdePackages.qttools}/bin/qdbus org.kde.KWin /KWin queryWindowInfo | sed -n 's/^uuid: //p')
+    [[ -n $uuid ]] || return 1
+    ${pkgs.kdotool}/bin/kdotool windowstate ${args} "$uuid"
+  '';
+in {
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
@@ -17,6 +25,11 @@
 
   # Session restore is off and Discover can't update a Nix system; both also race KWin at login
   home-manager.users.jamie.xdg.dataFile."kwin/scripts/restoreorminimise".source = ./restore-or-minimise;
+
+  home-manager.users.jamie.zsh.functions = {
+    borderless = setClickedWindowState "--add NO_BORDER";
+    borderless-undo = setClickedWindowState "--remove NO_BORDER";
+  };
 
   home-manager.users.jamie.xdg.configFile = builtins.listToAttrs (map (name: {
       name = "autostart/${name}.desktop";
