@@ -13,7 +13,12 @@
     };
     zsh-nvim = {
       file = "${inputs.zsh-nvim.packages.${stdenv.hostPlatform.system}.default}/share/zsh-nvim/zsh-nvim.plugin.zsh";
-      before = ''
+      before = let
+        init = writeText "zsh-nvim-init.lua" ''
+          vim.cmd.source("${vimPlugins.vim-surround}/plugin/surround.vim")
+        '';
+      in ''
+        ZSH_NVIM_INIT=${init}
         ZSH_NVIM_NORMAL_KEYS=('^R')
       '';
     };
