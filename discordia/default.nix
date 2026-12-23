@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   imports = [
     ./alt-tab.nix
+    ./audacity.nix
     ./filesystems
     ./gpg.nix
     ./homebrew.nix
@@ -10,6 +11,7 @@
     ./networking.nix
     ./nix.nix
     ./pam.nix
+    ./prismlauncher.nix
   ];
 
   environment.shells = with pkgs; [

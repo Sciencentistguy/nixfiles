@@ -6,8 +6,12 @@
   environment.systemPackages = with pkgs; [
     alacritty
     alt-tab-macos
+    audacity
+    drawio
     kitty
     mpv
+    prismlauncher
+    qbittorrent
     rectangle
   ];
 

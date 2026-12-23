@@ -25,10 +25,8 @@
   };
 
   homebrew.casks = [
-    "audacity"
     "discord"
     "disk-inventory-x"
-    "drawio"
     "firefox"
     "gitkraken"
     "google-chrome"
@@ -37,8 +35,6 @@
     "makemkv"
     "musicbrainz-picard"
     "plexamp"
-    "prismlauncher"
-    "qbittorrent"
     "sonos"
     "spotify"
     "steam"
