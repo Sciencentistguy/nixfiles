@@ -27,7 +27,8 @@
 
       find ${env}/Applications -maxdepth 1 -type l -exec readlink '{}' + |
           while read -r src; do
-            cp -aL "$src" /Applications/Nix\ Apps
+            # Frameworks cannot be signed unless the symlinks inside them survive.
+            ${pkgs.rsync}/bin/rsync --archive --copy-unsafe-links "$src/" "/Applications/Nix Apps/$(basename "$src")"
           done
 
       # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
@@ -36,6 +37,10 @@
       if [ -e "$signingKeychain" ]; then
         /usr/bin/security unlock-keychain -p nix-apps "$signingKeychain"
         for app in /Applications/Nix\ Apps/*.app; do
+          # Vendor signatures are already stable, and carry entitlements that ours cannot.
+          if /usr/bin/codesign -dvv "$app" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
+            continue
+          fi
           /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
             --keychain "$signingKeychain" --sign "Nix Apps" "$app" ||
             echo "warning: could not sign $app" >&2
