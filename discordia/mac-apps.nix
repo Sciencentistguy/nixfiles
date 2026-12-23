@@ -27,5 +27,19 @@
           while read -r src; do
             cp -aL "$src" /Applications/Nix\ Apps
           done
+
+      # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
+      # permissions. A fixed identity keeps them.
+      signingKeychain=/var/root/nix-apps-signing.keychain-db
+      if [ -e "$signingKeychain" ]; then
+        /usr/bin/security unlock-keychain -p nix-apps "$signingKeychain"
+        for app in /Applications/Nix\ Apps/*.app; do
+          /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
+            --keychain "$signingKeychain" --sign "Nix Apps" "$app" ||
+            echo "warning: could not sign $app" >&2
+        done
+      else
+        echo "warning: not signing Nix apps: run discordia/create-signing-keychain.sh as root" >&2
+      fi
     '';
 }
