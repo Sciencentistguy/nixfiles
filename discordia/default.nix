@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   imports = [
+    ./alt-tab.nix
     ./filesystems
     ./gpg.nix
     ./homebrew.nix

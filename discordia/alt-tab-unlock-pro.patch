@@ -1,0 +1,74 @@
+diff --git a/src/App.swift b/src/App.swift
+index 3027218..6acfe9b 100644
+--- a/src/App.swift
++++ b/src/App.swift
+@@ -678,7 +678,6 @@ extension App: NSApplicationDelegate {
+         LicenseManager.shared.onStateChanged = { state in
+             Menubar.refreshLicenseMenuItems()
+             if !LicenseManager.shared.isMocked {
+-                syncLicenseCookie(state: state)
+                 ProTransitionManager.shared.onLicenseStateChanged()
+             }
+             UpgradeTab.refreshStatus()
+diff --git a/src/Menubar.swift b/src/Menubar.swift
+index 9f93443..74729b1 100644
+--- a/src/Menubar.swift
++++ b/src/Menubar.swift
+@@ -99,7 +99,7 @@ class Menubar {
+         case .pro:
+             toggleUpgradeMenuItem(false)
+             supportProjectMenuItem.isHidden = true
+-            myAccountMenuItem.isHidden = false
++            myAccountMenuItem.isHidden = true
+         case .proExpired:
+             toggleUpgradeMenuItem(true)
+             supportProjectMenuItem.isHidden = false
+diff --git a/src/preferences/settings-window/SettingsWindow.swift b/src/preferences/settings-window/SettingsWindow.swift
+index 5513f25..6017f9f 100644
+--- a/src/preferences/settings-window/SettingsWindow.swift
++++ b/src/preferences/settings-window/SettingsWindow.swift
+@@ -533,7 +533,7 @@ class SettingsWindow: NSWindow {
+             // too far in.
+             sidebarScrollView.leadingAnchor.constraint(equalTo: parent.leadingAnchor),
+             sidebarScrollView.trailingAnchor.constraint(equalTo: parent.trailingAnchor),
+-            sidebarScrollView.bottomAnchor.constraint(equalTo: upgradeButton.topAnchor, constant: -10),
++            sidebarScrollView.bottomAnchor.constraint(equalTo: quitButton.topAnchor, constant: -20),
+         ])
+     }
+ 
+@@ -541,6 +541,7 @@ class SettingsWindow: NSWindow {
+         upgradeButton.target = self
+         upgradeButton.action = #selector(upgradeButtonClicked)
+         upgradeButton.translatesAutoresizingMaskIntoConstraints = false
++        upgradeButton.isHidden = true
+         parent.addSubview(upgradeButton)
+         // Align with the sidebar source-list highlight: the scroll view sits flush against the
+         // sidebar edges and `.sourceList` adds its own ~10pt internal inset, so the highlight
+diff --git a/src/pro/license/LicenseManager.swift b/src/pro/license/LicenseManager.swift
+index 4c5d4b6..0921285 100644
+--- a/src/pro/license/LicenseManager.swift
++++ b/src/pro/license/LicenseManager.swift
+@@ -253,6 +253,7 @@ class LicenseManager {
+     }
+ 
+     func computeState() -> LicenseState {
++        return .pro
+         #if DEBUG
+         if hasMockedLicense { return mockedTrialStartDate.map(trialState) ?? state }
+         #endif
+diff --git a/src/pro/ui/ProBadgeView.swift b/src/pro/ui/ProBadgeView.swift
+index 81976fe..f190387 100644
+--- a/src/pro/ui/ProBadgeView.swift
++++ b/src/pro/ui/ProBadgeView.swift
+@@ -290,10 +290,7 @@ class ProBadgeView: NSView {
+ 
+     override init(frame frameRect: NSRect) {
+         super.init(frame: frameRect)
+-        // Register the "Pro" tag with the search index if a section build is in progress —
+-        // mirrors what the post-construction walk in `SettingsWindow.collectSearchContent` does
+-        // when it spots a `ProBadgeView`, just without needing the walk to find it after.
+-        SettingsSearchIndex.registerString(ProBadgeView.proLabel)
++        isHidden = true
+         translatesAutoresizingMaskIntoConstraints = false
+         wantsLayer = true
+         layer?.cornerRadius = 4
