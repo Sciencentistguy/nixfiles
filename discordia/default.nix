@@ -3,6 +3,7 @@
     ./filesystems
     ./gpg.nix
     ./homebrew.nix
+    ./kitty.nix
     ./mac-apps.nix
     ./macos-packages.nix
     ./networking.nix
