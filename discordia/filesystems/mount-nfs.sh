@@ -3,10 +3,14 @@
 
 set -euo pipefail
 
+is_mounted() {
+  mount | grep "on /Volumes/$1 " >/dev/null
+}
+
 if [ "${1:-}" = "--unmount" ]; then
   echo "Unmounting NFS shares..."
   for name in ingest photos media; do
-    if mount | grep -q "on /Volumes/$name "; then
+    if is_mounted "$name"; then
       sudo diskutil unmount "/Volumes/$name"
       echo "Unmounted /Volumes/$name"
     else
@@ -33,16 +37,20 @@ fi
 
 echo "Using NFS server IP: '$NFS_SERVER_IP'"
 
+failed=0
 for name in ingest photos media; do
-  sudo mkdir -p /Volumes/$name
+  if is_mounted "$name"; then
+    echo "/Volumes/$name is already mounted."
+    continue
+  fi
+  sudo mkdir -p "/Volumes/$name"
   sleep 0.2
-  sudo mount -o resvport,rw,noowners -t nfs $NFS_SERVER_IP:/storage/$name /Volumes/$name
-  echo "Mounted /Volumes/$name"
-  # check if the mount was successful
-  if mount | grep -q "on /Volumes/$name "; then
-    echo "Successfully mounted /Volumes/$name"
+  if sudo mount -o resvport,rw,noowners -t nfs "$NFS_SERVER_IP:/storage/$name" "/Volumes/$name"; then
+    echo "Mounted /Volumes/$name"
   else
     echo "Failed to mount /Volumes/$name" >&2
+    failed=1
   fi
   sleep 0.2
 done
+exit "$failed"
