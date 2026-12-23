@@ -78,14 +78,14 @@
         name=$(basename "$app")
         if [ -e "$app" ] && [ ! -e "${env}/Applications/$name" ]; then
           echo "removing $name" >&2
-          rm -rf "$app" "$stampsDir/$name"
+          rm -rf "$app" "''${stampsDir:?}/''${name:?}"
         fi
       done
 
       for app in "''${changedApps[@]}"; do
         name=$(basename "$app")
         echo "installing $name" >&2
-        rm -rf "$app" "$stampsDir/$name"
+        rm -rf "$app" "''${stampsDir:?}/''${name:?}"
         mv "$stagingDir/$name" "$app"
         mv "$stagingDir/$name.stamp" "$stampsDir/$name"
       done
