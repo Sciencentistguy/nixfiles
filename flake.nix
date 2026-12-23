@@ -75,6 +75,10 @@
       url = "github:Sciencentistguy/susbot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tidemark = {
+      url = "github:Sciencentistguy/tidemark";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     videoconverter = {
       url = "github:Sciencentistguy/videoconverter";
       inputs.nixpkgs.follows = "nixpkgs";

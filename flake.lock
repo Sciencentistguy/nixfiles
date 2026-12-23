@@ -931,6 +931,7 @@
         "rmdirall": "rmdirall",
         "rust-nix-shell": "rust-nix-shell",
         "susbot": "susbot",
+        "tidemark": "tidemark",
         "unpublishedModules": "unpublishedModules",
         "videoconverter": "videoconverter",
         "vkdt": "vkdt",
@@ -1218,6 +1219,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tidemark": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798058078,
+        "narHash": "sha256-XguDsg89XPadaxScxterx9IWxvZPNAf8cUwjI3ZShsc=",
+        "owner": "Sciencentistguy",
+        "repo": "tidemark",
+        "rev": "f0e9ac257d7a07b910e8ad629ece584e73da5b60",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sciencentistguy",
+        "repo": "tidemark",
         "type": "github"
       }
     },

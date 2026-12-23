@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  flakePkgs,
   ...
 }: {
   environment.systemPackages = with pkgs; [
@@ -13,6 +14,7 @@
     prismlauncher
     qbittorrent
     rectangle
+    flakePkgs.tidemark
   ];
 
   system.activationScripts.applications.text = let
