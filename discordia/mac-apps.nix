@@ -23,6 +23,18 @@
       paths = config.environment.systemPackages;
       pathsToLink = ["/Applications"];
     };
+    signApp = ''
+      # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
+      # permissions. A fixed identity keeps them.
+      signApp() {
+        # Vendor signatures are already stable, and carry entitlements that ours cannot.
+        if /usr/bin/codesign -dvv "$1" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
+          return 0
+        fi
+        /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
+          --keychain "$signingKeychain" --sign "Nix Apps" "$1"
+      }
+    '';
   in
     pkgs.lib.mkForce ''
       # Set up applications.
@@ -30,7 +42,7 @@
 
       appsDir="/Applications/Nix Apps"
       stagingDir="$appsDir/.staging"
-      # Records what each installed app was made from, so that unchanged apps are left alone.
+      # Records what each installed app was made from and how it was signed, so that unchanged apps are left alone.
       stampsDir="$appsDir/.stamps"
       # Present until Launch Services knows about every installed app, so that a failure is retried.
       registrationPending="$appsDir/.registration-pending"
@@ -46,23 +58,14 @@
       /usr/bin/security unlock-keychain -p nix-apps "$signingKeychain"
       signingIdentity=$(/usr/bin/security find-certificate -c "Nix Apps" -Z "$signingKeychain" | grep '^SHA-1')
 
-      # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
-      # permissions. A fixed identity keeps them.
-      signApp() {
-        # Vendor signatures are already stable, and carry entitlements that ours cannot.
-        if /usr/bin/codesign -dvv "$1" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
-          return 0
-        fi
-        /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
-          --keychain "$signingKeychain" --sign "Nix Apps" "$1"
-      }
+      ${signApp}
 
       # Sign every changed app before installing any, so that a failure leaves the installed apps alone.
       changedApps=()
       for link in ${env}/Applications/*.app; do
         name=$(basename "$link")
         src=$(readlink -f "$link")
-        stamp="$src $signingIdentity"
+        stamp="$src $signingIdentity ${builtins.hashString "sha256" signApp}"
         if [ -e "$appsDir/$name" ] && [ "$(cat "$stampsDir/$name" 2>/dev/null)" = "$stamp" ]; then
           continue
         fi
