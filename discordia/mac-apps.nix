@@ -35,34 +35,25 @@
       rm -rf "$stagingDir"
       mkdir -p "$stagingDir" "$stampsDir"
 
-      if [ -e "$signingKeychain" ]; then
-        /usr/bin/security unlock-keychain -p nix-apps "$signingKeychain"
-        signingIdentity=$(/usr/bin/security find-certificate -c "Nix Apps" -Z "$signingKeychain" | grep '^SHA-1')
-      else
-        signingIdentity=unsigned
-        echo "warning: not signing Nix apps: run discordia/create-signing-keychain.sh as root" >&2
+      if [ ! -e "$signingKeychain" ]; then
+        echo "error: cannot sign Nix apps: run discordia/create-signing-keychain.sh as root" >&2
+        exit 1
       fi
+      /usr/bin/security unlock-keychain -p nix-apps "$signingKeychain"
+      signingIdentity=$(/usr/bin/security find-certificate -c "Nix Apps" -Z "$signingKeychain" | grep '^SHA-1')
 
       # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
       # permissions. A fixed identity keeps them.
       signApp() {
         # Vendor signatures are already stable, and carry entitlements that ours cannot.
-        if [ "$signingIdentity" = unsigned ] ||
-          /usr/bin/codesign -dvv "$1" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
+        if /usr/bin/codesign -dvv "$1" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
           return 0
         fi
         /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
           --keychain "$signingKeychain" --sign "Nix Apps" "$1"
       }
 
-      for app in "$appsDir"/*.app; do
-        name=$(basename "$app")
-        if [ -e "$app" ] && [ ! -e "${env}/Applications/$name" ]; then
-          echo "removing $name" >&2
-          rm -rf "$app" "$stampsDir/$name"
-        fi
-      done
-
+      # Sign every changed app before installing any, so that a failure leaves the installed apps alone.
       changedApps=()
       for link in ${env}/Applications/*.app; do
         name=$(basename "$link")
@@ -72,23 +63,31 @@
           continue
         fi
 
-        echo "installing $name" >&2
         # Frameworks cannot be signed unless the symlinks inside them survive.
         ${pkgs.rsync}/bin/rsync --archive --copy-unsafe-links "$src/" "$stagingDir/$name"
-        rm -f "$stampsDir/$name"
-        if signApp "$stagingDir/$name"; then
-          signed=1
-        else
-          signed=
-          echo "warning: could not sign $name" >&2
+        if ! signApp "$stagingDir/$name"; then
+          echo "error: could not sign $name" >&2
+          rm -rf "$stagingDir"
+          exit 1
         fi
-        rm -rf "$appsDir/$name"
-        mv "$stagingDir/$name" "$appsDir/$name"
-        # Without a stamp, the next activation tries again.
-        if [ -n "$signed" ]; then
-          echo "$stamp" >"$stampsDir/$name"
-        fi
+        echo "$stamp" >"$stagingDir/$name.stamp"
         changedApps+=("$appsDir/$name")
+      done
+
+      for app in "$appsDir"/*.app; do
+        name=$(basename "$app")
+        if [ -e "$app" ] && [ ! -e "${env}/Applications/$name" ]; then
+          echo "removing $name" >&2
+          rm -rf "$app" "$stampsDir/$name"
+        fi
+      done
+
+      for app in "''${changedApps[@]}"; do
+        name=$(basename "$app")
+        echo "installing $name" >&2
+        rm -rf "$app" "$stampsDir/$name"
+        mv "$stagingDir/$name" "$app"
+        mv "$stagingDir/$name.stamp" "$stampsDir/$name"
       done
       rm -rf "$stagingDir"
 
