@@ -2,6 +2,7 @@
   homebrew.enable = true;
   homebrew.onActivation.autoUpdate = true;
   homebrew.onActivation.upgrade = true;
+  homebrew.onActivation.cleanup = "uninstall";
   homebrew.global.brewfile = true;
 
   homebrew.masApps = {
@@ -32,7 +33,6 @@
     "utm"
     "visual-studio-code"
     "vlc"
-    "warp"
     "zulu"
     "zulu@17"
     "zulu@8"
