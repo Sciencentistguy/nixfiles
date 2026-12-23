@@ -5,8 +5,10 @@
 }: {
   environment.systemPackages = with pkgs; [
     alacritty
+    alt-tab-macos
     kitty
     mpv
+    rectangle
   ];
 
   system.activationScripts.applications.text = let

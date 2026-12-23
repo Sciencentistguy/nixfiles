@@ -25,7 +25,6 @@
   };
 
   homebrew.casks = [
-    "alt-tab"
     "audacity"
     "discord"
     "disk-inventory-x"
@@ -40,7 +39,6 @@
     "plexamp"
     "prismlauncher"
     "qbittorrent"
-    "rectangle"
     "sonos"
     "spotify"
     "steam"
