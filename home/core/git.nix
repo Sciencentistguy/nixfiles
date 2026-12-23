@@ -2,7 +2,6 @@
   config,
   pkgs,
   home-manager,
-  isDarwin,
   ...
 }: {
   programs.git = {
