@@ -40,6 +40,14 @@
             --keychain "$signingKeychain" --sign "Nix Apps" "$app" ||
             echo "warning: could not sign $app" >&2
         done
+
+        # Launch Services pins apps that set LSEnvironment (kitty) to the code hash it first saw, which
+        # may predate signing. macOS then refuses to launch them until they are registered again.
+        launchctl asuser "$(id -u -- ${config.system.primaryUser})" \
+          sudo --user=${config.system.primaryUser} -- \
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
+          -f /Applications/Nix\ Apps/*.app ||
+          echo "warning: could not register Nix apps with Launch Services" >&2
       else
         echo "warning: not signing Nix apps: run discordia/create-signing-keychain.sh as root" >&2
       fi
