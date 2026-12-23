@@ -32,6 +32,8 @@
       stagingDir="$appsDir/.staging"
       # Records what each installed app was made from, so that unchanged apps are left alone.
       stampsDir="$appsDir/.stamps"
+      # Present until Launch Services knows about every installed app, so that a failure is retried.
+      registrationPending="$appsDir/.registration-pending"
       signingKeychain=/var/root/nix-apps-signing.keychain-db
 
       rm -rf "$stagingDir"
@@ -84,6 +86,9 @@
         fi
       done
 
+      if [ "''${#changedApps[@]}" -gt 0 ]; then
+        touch "$registrationPending"
+      fi
       for app in "''${changedApps[@]}"; do
         name=$(basename "$app")
         echo "installing $name" >&2
@@ -93,14 +98,17 @@
       done
       rm -rf "$stagingDir"
 
-      if [ "''${#changedApps[@]}" -gt 0 ]; then
+      if [ -e "$registrationPending" ]; then
         # Launch Services pins apps that set LSEnvironment (kitty) to the code hash it last registered.
         # macOS refuses to launch them after that hash changes until they are registered again.
-        launchctl asuser "$(id -u -- ${config.system.primaryUser})" \
+        if launchctl asuser "$(id -u -- ${config.system.primaryUser})" \
           sudo --user=${config.system.primaryUser} -- \
           /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
-          -f "''${changedApps[@]}" ||
-          echo "warning: could not register Nix apps with Launch Services" >&2
+          -f "$appsDir"/*.app; then
+          rm -f "$registrationPending"
+        else
+          echo "warning: could not register Nix apps with Launch Services; will retry on the next activation" >&2
+        fi
       fi
     '';
 }
