@@ -25,6 +25,7 @@
   };
 
   homebrew.casks = [
+    "alt-tab"
     "audacity"
     "discord"
     "disk-inventory-x"
