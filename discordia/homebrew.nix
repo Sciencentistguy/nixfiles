@@ -4,16 +4,6 @@
   homebrew.onActivation.upgrade = true;
   homebrew.global.brewfile = true;
 
-  homebrew.taps = [
-    "homebrew/cask"
-    "homebrew/cask-drivers"
-    "homebrew/cask-fonts"
-    "homebrew/cask-versions"
-    "homebrew/core"
-    "homebrew/services"
-    "nrlquaker/createzap"
-  ];
-
   homebrew.masApps = {
     Keynote = 409183694;
     Numbers = 409203825;
