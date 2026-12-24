@@ -932,6 +932,7 @@
         "rust-nix-shell": "rust-nix-shell",
         "susbot": "susbot",
         "tidemark": "tidemark",
+        "timbre": "timbre",
         "unpublishedModules": "unpublishedModules",
         "videoconverter": "videoconverter",
         "vkdt": "vkdt",
@@ -1239,6 +1240,26 @@
       "original": {
         "owner": "Sciencentistguy",
         "repo": "tidemark",
+        "type": "github"
+      }
+    },
+    "timbre": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798118067,
+        "narHash": "sha256-vEAdYQy61ZNpUcV+RabuNvppXKfbsFJVeRB5H6QWmqM=",
+        "owner": "Sciencentistguy",
+        "repo": "timbre",
+        "rev": "d2b3acc0895cfb935b150c3fba48f4fe61ea60a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sciencentistguy",
+        "repo": "timbre",
         "type": "github"
       }
     },

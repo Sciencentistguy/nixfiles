@@ -15,6 +15,7 @@
     qbittorrent
     rectangle
     flakePkgs.tidemark
+    flakePkgs.timbre
   ];
 
   system.activationScripts.applications.text = let

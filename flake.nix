@@ -79,6 +79,10 @@
       url = "github:Sciencentistguy/tidemark";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    timbre = {
+      url = "github:Sciencentistguy/timbre";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     videoconverter = {
       url = "github:Sciencentistguy/videoconverter";
       inputs.nixpkgs.follows = "nixpkgs";
