@@ -1230,11 +1230,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798058078,
-        "narHash": "sha256-XguDsg89XPadaxScxterx9IWxvZPNAf8cUwjI3ZShsc=",
+        "lastModified": 1798128388,
+        "narHash": "sha256-6L70pZcF/AYUw5Jt301Bk6eUvfJT/lZXzJtxvEJZ9FM=",
         "owner": "Sciencentistguy",
         "repo": "tidemark",
-        "rev": "f0e9ac257d7a07b910e8ad629ece584e73da5b60",
+        "rev": "bf98050395e13fa2b094cdbb2b95500805245b7e",
         "type": "github"
       },
       "original": {
