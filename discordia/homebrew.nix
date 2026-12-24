@@ -16,7 +16,6 @@
   };
 
   homebrew.casks = [
-    "dimble"
     "discord"
     "disk-inventory-x"
     "firefox"
