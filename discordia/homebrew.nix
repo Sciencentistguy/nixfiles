@@ -6,9 +6,6 @@
   homebrew.global.brewfile = true;
 
   homebrew.masApps = {
-    Keynote = 409183694;
-    Numbers = 409203825;
-    Pages = 409201541;
     Bitwarden = 1352778147;
     Tailscale = 1475387142;
     WhatsApp = 310633997;
@@ -17,12 +14,9 @@
 
   homebrew.casks = [
     "discord"
-    "disk-inventory-x"
     "firefox"
-    "gitkraken"
     "google-chrome"
     "google-drive"
-    "iterm2"
     "makemkv"
     "musicbrainz-picard"
     "plexamp"
@@ -30,7 +24,6 @@
     "spotify"
     "steam"
     "syncthing-app"
-    "utm"
     "visual-studio-code"
     "vlc"
     "zulu"
