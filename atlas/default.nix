@@ -27,8 +27,6 @@
     isNormalUser = true;
     extraGroups = [
       "wheel"
-      # Yes I know this is a big no-no, but I also have passwordless sudo, so ¯\_(ツ)_/¯
-      "docker"
       "libvirtd"
       "kvm"
     ];
