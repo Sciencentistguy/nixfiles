@@ -3,16 +3,18 @@
   config,
   flakePkgs,
   ...
-}: {
+}: let
+  unwrapApp = pkgs.callPackage ./unwrap-app.nix {};
+in {
   environment.systemPackages = with pkgs; [
     alacritty
     alt-tab-macos
     audacity
     drawio
     kitty
-    mpv
-    prismlauncher
-    qbittorrent
+    (unwrapApp mpv)
+    (unwrapApp prismlauncher)
+    (unwrapApp qbittorrent)
     rectangle
     flakePkgs.tidemark
     flakePkgs.timbre
@@ -103,7 +105,7 @@
       rm -rf "$stagingDir"
 
       if [ -e "$registrationPending" ]; then
-        # Launch Services pins apps that set LSEnvironment (kitty) to the code hash it last registered.
+        # Launch Services pins apps that set LSEnvironment to the code hash it last registered.
         # macOS refuses to launch them after that hash changes until they are registered again.
         if launchctl asuser "$(id -u -- ${config.system.primaryUser})" \
           sudo --user=${config.system.primaryUser} -- \
