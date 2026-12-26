@@ -6,7 +6,6 @@
     #./gitea.nix
     ./minecraft.nix
     ./plex.nix
-    ./syncthing.nix
     ./telegraf.nix
   ];
 }
