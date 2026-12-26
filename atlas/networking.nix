@@ -1,10 +1,12 @@
 {
+  lib,
   pkgs,
   systemName,
   ...
 }: {
   networking.hostName = systemName; # Define your hostname.
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
+  networking.wireless.enable = lib.mkForce false; # NetworkManager enables wpa_supplicant, but there is no Wi-Fi hardware
   networking.hostId = "d2ba5a8d";
 
   # Static address so the router's UDP 41641 port forward for tailscale stays valid
