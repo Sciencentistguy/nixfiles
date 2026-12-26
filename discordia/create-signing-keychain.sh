@@ -32,10 +32,14 @@ EOF
 /usr/bin/openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" \
   -out "$work/identity.p12" -passout pass:nix-apps
 
+# A partial keychain would stop this script from being run again.
+trap 'rm -rf "$work"; /usr/bin/security delete-keychain "$keychain" 2>/dev/null || rm -f "$keychain"' EXIT
+
 # The password is not a secret: file permissions are what protect the key.
 /usr/bin/security create-keychain -p nix-apps "$keychain"
 /usr/bin/security set-keychain-settings "$keychain"
 /usr/bin/security import "$work/identity.p12" -k "$keychain" -P nix-apps -T /usr/bin/codesign
 /usr/bin/security set-key-partition-list -S apple-tool:,apple: -s -k nix-apps "$keychain" >/dev/null
 chmod 600 "$keychain"
+trap 'rm -rf "$work"' EXIT
 echo "created $keychain"
