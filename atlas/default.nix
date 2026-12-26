@@ -15,7 +15,6 @@
     ./gpu.nix
     ./i18n.nix
     ./networking.nix
-    ./nfs-relay.nix
     ./nix.nix
     ./openrgb.nix
     ./sudo.nix
