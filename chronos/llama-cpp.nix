@@ -1,4 +1,10 @@
-{pkgs, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
+  inherit (config.services.llama-cpp) settings;
+
   # Only build kernels for the RTX 3090
   cudaPackages = pkgs.cudaPackages.overrideScope (_: prev: {
     flags = prev.flags // {cmakeCudaArchitecturesString = "86";};
@@ -59,5 +65,34 @@ in {
       # Release VRAM for ollama and games
       sleep-idle-seconds = 300;
     };
+  };
+
+  home-manager.users.jamie.programs.pi-coding-agent.models.providers.llama-cpp = {
+    baseUrl = "http://${settings.host}:${toString settings.port}/v1";
+    api = "openai-completions";
+    apiKey = "unused"; # pi hides models without one
+    compat = {
+      supportsReasoningEffort = true;
+      thinkingFormat = "openai";
+    };
+    models = [
+      {
+        id = settings.alias;
+        name = "Muse Glimmer 1.5 (local)";
+        input = ["text" "image"];
+        contextWindow = settings.ctx-size;
+        maxTokens = 32768;
+        reasoning = true;
+        # The model always reasons, and rejects any other level
+        thinkingLevelMap = {
+          off = null;
+          minimal = null;
+          low = "low";
+          medium = "medium";
+          high = "high";
+          xhigh = "xhigh";
+        };
+      }
+    ];
   };
 }
