@@ -15,6 +15,7 @@
   options = lib.concatStringsSep "," [
     "fstype=nfs"
     "vers=4"
+    "port=2049" # skips a slow portmapper lookup on each server
     "rw"
     "resvport"
     "noowners"
@@ -25,9 +26,12 @@
   ];
 
   idleUnmountSeconds = 600;
+
+  # autofs silently ignores mount points in /Volumes, so those are symlinks.
+  mountRoot = "/System/Volumes/Data/mnt";
 in {
   environment.etc.auto_nfs.text = lib.concatMapStrings (share: ''
-    /Volumes/${share} -${options} ${lib.concatMapStringsSep " " (server: "${server}:/storage/${share}") servers}
+    ${mountRoot}/${share} -${options} ${lib.concatMapStringsSep " " (server: "${server}:/storage/${share}") servers}
   '') shares;
 
   environment.etc.auto_master = {
@@ -47,6 +51,9 @@ in {
     script = ''
       # ${config.environment.etc.auto_master.source} ${config.environment.etc.auto_nfs.source}
       /usr/sbin/automount -c -t ${toString idleUnmountSeconds}
+      for share in ${toString shares}; do
+        /bin/ln -sfn "${mountRoot}/$share" "/Volumes/$share"
+      done
     '';
     serviceConfig.RunAtLoad = true;
   };
