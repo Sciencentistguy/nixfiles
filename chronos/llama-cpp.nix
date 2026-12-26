@@ -1,0 +1,63 @@
+{pkgs, ...}: let
+  # Only build kernels for the RTX 3090
+  cudaPackages = pkgs.cudaPackages.overrideScope (_: prev: {
+    flags = prev.flags // {cmakeCudaArchitecturesString = "86";};
+  });
+  # nixpkgs' 1.1.1 predates Muse Glimmer 1.5 support (b13489)
+  llama-cpp =
+    (pkgs.llama-cpp.override {
+      cudaSupport = true;
+      inherit cudaPackages;
+    }).overrideAttrs {
+      version = "1.2.0-b13723";
+      src = pkgs.fetchFromGitHub {
+        owner = "ggml-org";
+        repo = "llama.cpp";
+        tag = "b13723";
+        hash = "sha256-PjM1b098xAUUytLai1esZr/CNAMSfXfZEHOZk3+cN1M=";
+      };
+      npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
+    };
+
+  fetchMuseGlimmer = name: hash:
+    pkgs.fetchurl {
+      url = "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/916bf4e6737f6e99751310a7d4c569f21da516aa/${name}";
+      inherit name hash;
+    };
+in {
+  services.llama-cpp = {
+    enable = true;
+    package = llama-cpp;
+    settings = {
+      alias = "muse-glimmer-1.5";
+      model = fetchMuseGlimmer "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" "sha256:ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91";
+      mmproj = fetchMuseGlimmer "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf" "sha256:7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827";
+      spec-draft-model = fetchMuseGlimmer "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" "sha256:f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2";
+
+      # Fail rather than silently spilling layers to the CPU
+      fit = "off";
+      gpu-layers = "all";
+      spec-draft-ngl = "all";
+      flash-attn = "on";
+
+      # The desktop needs ~3 GiB of VRAM. A q8_0 cache and running the vision
+      # encoder on the CPU are what make 256k fit alongside it
+      ctx-size = 262144;
+      parallel = 1;
+      cache-type-k = "q8_0";
+      cache-type-v = "q8_0";
+      no-mmproj-offload = true;
+
+      # Benchmarked at ~2x the speed of no drafting; 8 and 15 were no faster
+      spec-type = "draft-dflash2";
+      spec-draft-n-max = 4;
+
+      temp = 1.0;
+      top-p = 0.95;
+      top-k = 64;
+
+      # Release VRAM for ollama and games
+      sleep-idle-seconds = 300;
+    };
+  };
+}

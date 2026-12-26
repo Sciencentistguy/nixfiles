@@ -19,6 +19,7 @@
     ./graphics.nix
     ./i18n.nix
     ./kernel.nix
+    ./llama-cpp.nix
     ./memory.nix
     ./mouse.nix
     ./networking.nix
