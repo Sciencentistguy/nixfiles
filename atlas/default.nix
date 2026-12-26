@@ -18,7 +18,6 @@
     ./nix.nix
     ./sudo.nix
     ./time.nix
-    ./virtualisation.nix
   ];
 
   programs.zsh.enable = true;
@@ -27,8 +26,6 @@
     isNormalUser = true;
     extraGroups = [
       "wheel"
-      "libvirtd"
-      "kvm"
     ];
     shell = pkgs.zsh;
   };

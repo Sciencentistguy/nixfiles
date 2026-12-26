@@ -1,3 +1,0 @@
-{...}: {
-  virtualisation.libvirtd.enable = true;
-}
