@@ -1,3 +1,53 @@
-{pkgs, ...}: {
-  environment.systemPackages = [(pkgs.callPackage ./mount-nfs.nix {})];
+{
+  config,
+  lib,
+  ...
+}: let
+  shares = ["ingest" "photos" "media"];
+
+  # autofs mounts from whichever of these responds, preferring the local subnet.
+  servers = [
+    "10.0.253.1" # shiva's LAN address
+    "10.0.0.10" # atlas, see atlas/nfs-relay.nix
+    "shiva.axolotl-shark.ts.net(1)"
+  ];
+
+  options = lib.concatStringsSep "," [
+    "fstype=nfs"
+    "vers=4"
+    "rw"
+    "resvport"
+    "noowners"
+    "intr"
+    "deadtimeout=60"
+    "rsize=1048576"
+    "wsize=1048576"
+  ];
+
+  idleUnmountSeconds = 600;
+in {
+  environment.etc.auto_nfs.text = lib.concatMapStrings (share: ''
+    /Volumes/${share} -${options} ${lib.concatMapStringsSep " " (server: "${server}:/storage/${share}") servers}
+  '') shares;
+
+  environment.etc.auto_master = {
+    text = ''
+      +auto_master
+      /home auto_home -nobrowse,hidefromfinder
+      /Network/Servers -fstab
+      /- -static
+      /- auto_nfs
+    '';
+    # The stock file, which macOS updates can restore
+    knownSha256Hashes = ["b2aac03248e8f229c703561f5bb059f9be491e5db9f447692398d775a9fb12a5"];
+  };
+
+  # The maps live in /nix, which is not mounted yet when macOS starts autofs.
+  launchd.daemons.autofs-reload = {
+    script = ''
+      # ${config.environment.etc.auto_master.source} ${config.environment.etc.auto_nfs.source}
+      /usr/sbin/automount -c -t ${toString idleUnmountSeconds}
+    '';
+    serviceConfig.RunAtLoad = true;
+  };
 }
