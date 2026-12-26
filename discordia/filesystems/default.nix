@@ -5,11 +5,11 @@
 }: let
   shares = ["ingest" "photos" "media"];
 
-  # autofs mounts from whichever of these responds, preferring the local subnet.
+  # autofs mounts from whichever of these responds, preferring the LAN. The
+  # tailscale address must be an IP: given the hostname, autofs picks it first.
   servers = [
-    "10.0.253.1" # shiva's LAN address
-    "10.0.0.10" # atlas, see atlas/nfs-relay.nix
-    "shiva.axolotl-shark.ts.net(1)"
+    "10.0.253.1"
+    "100.97.174.99(1)"
   ];
 
   options = lib.concatStringsSep "," [
