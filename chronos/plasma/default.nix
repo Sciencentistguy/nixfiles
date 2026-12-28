@@ -19,6 +19,15 @@
       kscreen-doctor "output.$lg.hdrAndWcg.toggle"
     '';
   };
+
+  toggle-hdr-shortcut = pkgs.makeDesktopItem {
+    name = "toggle-hdr";
+    desktopName = "Toggle HDR";
+    exec = "${toggle-hdr}/bin/toggle-hdr";
+    icon = "video-display";
+    destination = "/share/kglobalaccel";
+    extraConfig.X-KDE-Shortcuts = "Meta+H";
+  };
 in {
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
@@ -30,7 +39,7 @@ in {
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
 
-  environment.systemPackages = [flakePkgs.apple-cursor-theme toggle-hdr];
+  environment.systemPackages = [flakePkgs.apple-cursor-theme toggle-hdr toggle-hdr-shortcut];
 
   # Session restore is off and Discover can't update a Nix system; both also race KWin at login
   home-manager.users.jamie.xdg.dataFile."kwin/scripts/restoreorminimise".source = ./restore-or-minimise;
