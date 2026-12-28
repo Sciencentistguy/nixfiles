@@ -74,7 +74,7 @@
     top-p = 0.95;
     top-k = 64;
 
-    # Release VRAM for ollama and games
+    # Release VRAM for games
     sleep-idle-seconds = 300;
   };
 
