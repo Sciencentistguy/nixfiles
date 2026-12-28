@@ -9,7 +9,7 @@
   system.stateVersion = "24.11";
   nixpkgs.config.allowUnfree = true;
   nix.settings = {
-    sandbox = false;
+    sandbox = true;
   };
   nix.extraOptions = ''
     auto-optimise-store = true

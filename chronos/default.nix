@@ -26,6 +26,7 @@
     ./nix.nix
     ./ollama.nix
     ./plasma
+    ./remote-builder.nix
     ./sdr.nix
     ./steam.nix
     ./sudo.nix

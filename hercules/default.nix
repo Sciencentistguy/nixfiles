@@ -5,6 +5,7 @@
     ./filesystems.nix
     ./gpg.nix
     ./i18n.nix
+    ./nix-builder.nix
     ./reel.nix
     ./time.nix
     ./users.nix
