@@ -10,6 +10,15 @@
     [[ -n $uuid ]] || return 1
     ${pkgs.kdotool}/bin/kdotool windowstate ${args} "$uuid"
   '';
+
+  toggle-hdr = pkgs.writeShellApplication {
+    name = "toggle-hdr";
+    runtimeInputs = [pkgs.kdePackages.libkscreen];
+    text = ''
+      lg=DP-3
+      kscreen-doctor "output.$lg.hdrAndWcg.toggle"
+    '';
+  };
 in {
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
@@ -21,7 +30,7 @@ in {
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
 
-  environment.systemPackages = [flakePkgs.apple-cursor-theme];
+  environment.systemPackages = [flakePkgs.apple-cursor-theme toggle-hdr];
 
   # Session restore is off and Discover can't update a Nix system; both also race KWin at login
   home-manager.users.jamie.xdg.dataFile."kwin/scripts/restoreorminimise".source = ./restore-or-minimise;
