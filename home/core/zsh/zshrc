@@ -1,12 +1,14 @@
 autoload -U compinit
 compinit
 
-HISTFILE="$HOME/.zsh_history"
+# Atuin keeps the persistent history. NixOS's /etc/zshrc sets these, so they
+# need explicitly turning off
+unset HISTFILE
+SAVEHIST=0
+unsetopt SHARE_HISTORY
 HISTSIZE=100000
-SAVEHIST=100000
 
 setopt AUTO_PUSHD
-setopt SHARE_HISTORY
 setopt extendedglob
 
 unsetopt nomatch
