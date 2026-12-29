@@ -3,19 +3,22 @@
   systemName,
   lib,
   ...
-}: let
+}:
+let
   onDiscordia = systemName == "discordia";
-in {
+in
+{
   programs.starship.package = pkgs.starship.overrideAttrs (old: {
-    patches =
-      (old.patches or [])
-      ++ [
-        (pkgs.fetchpatch {
-          url = "https://github.com/Sciencentistguy/starship/commit/b69c6fd61edc067d9ad88d1eb856f4ae649da115.patch";
-          hash = "sha256-JOaIqnsOgbN01SDEu1A5tf57KJWN5mD98qFo5+UwrxY=";
-        })
-      ];
-    patchFlags = ["-p1" "--no-backup-if-mismatch"];
+    patches = (old.patches or [ ]) ++ [
+      (pkgs.fetchpatch {
+        url = "https://github.com/Sciencentistguy/starship/commit/b69c6fd61edc067d9ad88d1eb856f4ae649da115.patch";
+        hash = "sha256-JOaIqnsOgbN01SDEu1A5tf57KJWN5mD98qFo5+UwrxY=";
+      })
+    ];
+    patchFlags = [
+      "-p1"
+      "--no-backup-if-mismatch"
+    ];
     doCheck = false;
   });
   programs.starship.enable = true;
@@ -55,10 +58,7 @@ in {
       impure_msg = "";
       pure_msg = "";
       format = "within [$symbol($name)]($style) ";
-      symbol =
-        if onDiscordia
-        then "  "
-        else " ";
+      symbol = if onDiscordia then "  " else " ";
     };
     package.disabled = true;
     shell = {

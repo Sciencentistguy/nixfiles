@@ -2,7 +2,8 @@
   pkgs,
   flakePkgs,
   ...
-}: let
+}:
+let
   # KWin turns the cursor into a crosshair and reports the window that gets clicked
   setClickedWindowState = args: ''
     local uuid
@@ -13,7 +14,7 @@
 
   toggle-hdr = pkgs.writeShellApplication {
     name = "toggle-hdr";
-    runtimeInputs = [pkgs.kdePackages.libkscreen];
+    runtimeInputs = [ pkgs.kdePackages.libkscreen ];
     text = ''
       lg=DP-3
       kscreen-doctor "output.$lg.hdrAndWcg.toggle"
@@ -28,7 +29,8 @@
     destination = "/share/kglobalaccel";
     extraConfig.X-KDE-Shortcuts = "Meta+H";
   };
-in {
+in
+{
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
@@ -39,10 +41,15 @@ in {
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
 
-  environment.systemPackages = [flakePkgs.apple-cursor-theme toggle-hdr toggle-hdr-shortcut];
+  environment.systemPackages = [
+    flakePkgs.apple-cursor-theme
+    toggle-hdr
+    toggle-hdr-shortcut
+  ];
 
   # Session restore is off and Discover can't update a Nix system; both also race KWin at login
-  home-manager.users.jamie.xdg.dataFile."kwin/scripts/restoreorminimise".source = ./restore-or-minimise;
+  home-manager.users.jamie.xdg.dataFile."kwin/scripts/restoreorminimise".source =
+    ./restore-or-minimise;
 
   home-manager.users.jamie.zsh.functions = {
     borderless = setClickedWindowState "--add NO_BORDER";
@@ -52,16 +59,20 @@ in {
     '';
   };
 
-  home-manager.users.jamie.xdg.configFile = builtins.listToAttrs (map (name: {
-      name = "autostart/${name}.desktop";
-      value.text = ''
-        [Desktop Entry]
-        Type=Application
-        Name=${name}
-        Hidden=true
-      '';
-    }) [
-      "org.kde.discover.notifier"
-      "org.kde.plasma-fallback-session-restore"
-    ]);
+  home-manager.users.jamie.xdg.configFile = builtins.listToAttrs (
+    map
+      (name: {
+        name = "autostart/${name}.desktop";
+        value.text = ''
+          [Desktop Entry]
+          Type=Application
+          Name=${name}
+          Hidden=true
+        '';
+      })
+      [
+        "org.kde.discover.notifier"
+        "org.kde.plasma-fallback-session-restore"
+      ]
+  );
 }

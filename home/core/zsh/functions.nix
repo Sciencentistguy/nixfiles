@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.zsh.functions;
   defaults = {
     lls = ''
@@ -63,12 +64,14 @@
     '';
   };
   merged = defaults // cfg;
-in {
+in
+{
   options.zsh.functions = lib.mkOption {
     type = lib.types.attrsOf lib.types.str;
-    default = {};
+    default = { };
   };
 
-  config.home.file.".zsh/functions.zsh".text =
-    lib.concatStringsSep "\n\n" (lib.mapAttrsToList (k: v: "${k}() {\n${v}\n}") merged);
+  config.home.file.".zsh/functions.zsh".text = lib.concatStringsSep "\n\n" (
+    lib.mapAttrsToList (k: v: "${k}() {\n${v}\n}") merged
+  );
 }

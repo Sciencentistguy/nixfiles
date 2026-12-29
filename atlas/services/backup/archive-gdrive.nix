@@ -1,8 +1,10 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   repo = "/storage-pool/borg/archive";
-in {
+in
+{
   systemd.timers."archive-gdrive-sync" = {
-    wantedBy = ["timers.target"];
+    wantedBy = [ "timers.target" ];
     timerConfig = {
       OnCalendar = "Sun 04:00";
       Persistent = true;
@@ -13,7 +15,10 @@ in {
   # Off-site copy of the borg `archive` repo on Google Drive. The repository is
   # checked first so that a corrupt repo is never synced over the good copy.
   systemd.services."archive-gdrive-sync" = {
-    path = [pkgs.borgbackup pkgs.rclone];
+    path = [
+      pkgs.borgbackup
+      pkgs.rclone
+    ];
     environment.HOME = "/storage-pool/borg";
     script = ''
       borg check --repository-only ${repo}

@@ -4,7 +4,8 @@
   inputs,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     inputs.unpublishedModules.nixosModules.vuescan
 
@@ -39,12 +40,19 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.jamie = {
     isNormalUser = true;
-    extraGroups = ["wheel" "video" "render"]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "wheel"
+      "video"
+      "render"
+    ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
   };
 
   # system-wide packages
-  environment.systemPackages = [pkgs.vim flakePkgs.llm-agents.codex];
+  environment.systemPackages = [
+    pkgs.vim
+    flakePkgs.llm-agents.codex
+  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

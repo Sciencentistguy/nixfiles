@@ -3,9 +3,11 @@
   config,
   flakePkgs,
   ...
-}: let
-  unwrapApp = pkgs.callPackage ./unwrap-app.nix {};
-in {
+}:
+let
+  unwrapApp = pkgs.callPackage ./unwrap-app.nix { };
+in
+{
   environment.systemPackages = with pkgs; [
     alacritty
     alt-tab-macos
@@ -20,25 +22,26 @@ in {
     flakePkgs.timbre
   ];
 
-  system.activationScripts.applications.text = let
-    env = pkgs.buildEnv {
-      name = "system-applications";
-      paths = config.environment.systemPackages;
-      pathsToLink = ["/Applications"];
-    };
-    signApp = ''
-      # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
-      # permissions. A fixed identity keeps them.
-      signApp() {
-        # Vendor signatures are already stable, and carry entitlements that ours cannot.
-        if /usr/bin/codesign -dvv "$1" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
-          return 0
-        fi
-        /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
-          --keychain "$signingKeychain" --sign "Nix Apps" "$1"
-      }
-    '';
-  in
+  system.activationScripts.applications.text =
+    let
+      env = pkgs.buildEnv {
+        name = "system-applications";
+        paths = config.environment.systemPackages;
+        pathsToLink = [ "/Applications" ];
+      };
+      signApp = ''
+        # Ad-hoc signatures change with every build, which makes macOS forget the apps' privacy
+        # permissions. A fixed identity keeps them.
+        signApp() {
+          # Vendor signatures are already stable, and carry entitlements that ours cannot.
+          if /usr/bin/codesign -dvv "$1" 2>&1 | grep '^Authority=Developer ID Application' >/dev/null; then
+            return 0
+          fi
+          /usr/bin/codesign --force --deep --preserve-metadata=entitlements,flags \
+            --keychain "$signingKeychain" --sign "Nix Apps" "$1"
+        }
+      '';
+    in
     pkgs.lib.mkForce ''
       # Set up applications.
       echo "setting up /Applications..." >&2

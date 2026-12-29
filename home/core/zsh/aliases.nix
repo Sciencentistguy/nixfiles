@@ -3,26 +3,21 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.zsh.aliases;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
   defaultRegular = {
     ":q" = "exit";
-    cp =
-      if isDarwin
-      then "cp -av"
-      else "cp -av --reflink=auto";
+    cp = if isDarwin then "cp -av" else "cp -av --reflink=auto";
     dc = "cd";
     df = "df -h";
     du = "du -sh";
     e = "search-edit";
     ex = "extract";
     feh = "feh --conversion-timeout 1";
-    fex =
-      if isDarwin
-      then "open ."
-      else "dolphin . 2>/dev/null";
+    fex = if isDarwin then "open ." else "dolphin . 2>/dev/null";
     ffmpeg = "ffmpeg -hide_banner";
     ffplay = "ffplay -hide_banner";
     ffprobe = "ffprobe -hide_banner";
@@ -122,20 +117,25 @@
 
   reg = defaultRegular // defaultGit // cfg.regular;
   glob = defaultGlobal // cfg.global;
-in {
+in
+{
   options.zsh.aliases = {
     regular = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
-      default = {};
+      default = { };
     };
     global = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
-      default = {};
+      default = { };
     };
   };
 
   config.home.file.".zsh/aliases.zsh".text = ''
-    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "alias ${lib.escapeShellArg k}=${lib.escapeShellArg v}") reg)}
-    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "alias -g ${lib.escapeShellArg k}=${lib.escapeShellArg v}") glob)}
+    ${lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (k: v: "alias ${lib.escapeShellArg k}=${lib.escapeShellArg v}") reg
+    )}
+    ${lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (k: v: "alias -g ${lib.escapeShellArg k}=${lib.escapeShellArg v}") glob
+    )}
   '';
 }

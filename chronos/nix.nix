@@ -3,7 +3,8 @@
   nixpkgsConfig,
   inputs,
   ...
-}: {
+}:
+{
   nixpkgs = nixpkgsConfig;
 
   nix.enable = true;
@@ -17,7 +18,7 @@
   ];
   nix.settings.download-buffer-size = 2 * 1024 * 1024 * 1024; # 2 GiB
 
-  nix.nixPath = ["/etc/nix/path"];
+  nix.nixPath = [ "/etc/nix/path" ];
   # the version of nixpkgs used to build the system
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
   environment.etc."nix/path/nixpkgs".source = inputs.nixpkgs;

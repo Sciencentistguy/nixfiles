@@ -2,6 +2,7 @@
   pkgs,
   systemName,
   ...
-}: {
-  home.packages = with pkgs; [procs];
+}:
+{
+  home.packages = with pkgs; [ procs ];
 }

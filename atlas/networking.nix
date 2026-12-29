@@ -3,7 +3,8 @@
   pkgs,
   systemName,
   ...
-}: {
+}:
+{
   networking.hostName = systemName; # Define your hostname.
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
   networking.wireless.enable = lib.mkForce false; # NetworkManager enables wpa_supplicant, but there is no Wi-Fi hardware
@@ -37,9 +38,9 @@
   # ];
   # };
 
-  environment.systemPackages = with pkgs; [tailscale];
+  environment.systemPackages = with pkgs; [ tailscale ];
 
-  networking.hostFiles = [/secrets/seedbox_host];
+  networking.hostFiles = [ /secrets/seedbox_host ];
 
   boot.kernel.sysctl = {
     "net.ipv4.conf.all.forwarding" = true;

@@ -1,7 +1,9 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   alertAddress = "jamie@quigley.xyz";
-  onFailure = ["notify-email@%n.service"];
-in {
+  onFailure = [ "notify-email@%n.service" ];
+in
+{
   # Deliver straight to Google's MX, as shiva's postfix does
   programs.msmtp = {
     enable = true;
@@ -39,7 +41,7 @@ in {
   services.zfs.zed = {
     enableMail = true;
     settings = {
-      ZED_EMAIL_ADDR = [alertAddress];
+      ZED_EMAIL_ADDR = [ alertAddress ];
       ZED_EMAIL_PROG = "${pkgs.msmtp}/bin/msmtp";
       ZED_EMAIL_OPTS = "@ADDRESS@";
       ZED_NOTIFY_VERBOSE = false;

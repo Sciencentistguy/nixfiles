@@ -7,6 +7,9 @@
     enable = true;
     freeMemThreshold = 2;
     freeSwapThreshold = 10;
-    extraArgs = ["--prefer" "(^|/)(firefox|\\.firefox-wrappe|Isolated Web Co)$"];
+    extraArgs = [
+      "--prefer"
+      "(^|/)(firefox|\\.firefox-wrappe|Isolated Web Co)$"
+    ];
   };
 }

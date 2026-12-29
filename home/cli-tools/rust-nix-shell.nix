@@ -1,3 +1,3 @@
-{flakePkgs, ...}: {
-  home.packages = [flakePkgs.rust-nix-shell];
+{ flakePkgs, ... }: {
+  home.packages = [ flakePkgs.rust-nix-shell ];
 }

@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ./ai
     ./archive-utils.nix

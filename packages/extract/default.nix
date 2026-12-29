@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation {
 
   src = ./extract.sh;
 
-  nativeBuildInputs = [makeWrapper];
+  nativeBuildInputs = [ makeWrapper ];
 
   dontUnpack = true;
   dontConfigure = true;
@@ -31,7 +31,19 @@ stdenvNoCC.mkDerivation {
 
   postFixup = ''
     wrapProgram $out/bin/extract \
-      --set PATH ${lib.makeBinPath [bzip2 gnutar gzip lzip _7zz unrar unzip xz zstd]}
+      --set PATH ${
+        lib.makeBinPath [
+          bzip2
+          gnutar
+          gzip
+          lzip
+          _7zz
+          unrar
+          unzip
+          xz
+          zstd
+        ]
+      }
   '';
 
   meta = with lib; {

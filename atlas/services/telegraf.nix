@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   services.telegraf = {
     enable = true;
     extraConfig = {
@@ -14,7 +14,7 @@
 
       outputs = {
         influxdb_v2 = {
-          urls = ["http://influxdb.axolotl-shark.ts.net:8086"];
+          urls = [ "http://influxdb.axolotl-shark.ts.net:8086" ];
 
           token = "\${INFLUXDB_TOKEN}";
 
@@ -42,39 +42,39 @@
           ];
         };
 
-        diskio = {};
+        diskio = { };
 
         ethtool = {
-          interface_include = ["enp0s31f6"];
+          interface_include = [ "enp0s31f6" ];
         };
 
         smart = {
           interval = "5m";
         };
 
-        internal = {};
+        internal = { };
 
-        interrupts = {};
+        interrupts = { };
 
-        kernel = {};
+        kernel = { };
 
-        kernel_vmstat = {};
+        kernel_vmstat = { };
 
-        linux_sysctl_fs = {};
+        linux_sysctl_fs = { };
 
-        mem = {};
+        mem = { };
 
-        net = {};
+        net = { };
 
-        processes = {};
+        processes = { };
 
-        sensors = {};
+        sensors = { };
 
-        system = {};
+        system = { };
 
-        systemd_units = {};
+        systemd_units = { };
 
-        temp = {};
+        temp = { };
 
         zfs = {
           poolMetrics = true;
@@ -82,7 +82,7 @@
       };
     };
 
-    environmentFiles = [/secrets/influxdb_token];
+    environmentFiles = [ /secrets/influxdb_token ];
   };
 
   systemd.services.telegraf.path = with pkgs; [

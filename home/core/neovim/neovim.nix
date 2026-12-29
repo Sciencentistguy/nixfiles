@@ -32,19 +32,24 @@
 }:
 symlinkJoin {
   name = "neovim";
-  paths = [neovim-unwrapped];
-  buildInputs = [makeWrapper];
-  postBuild = let
-    python = python3.withPackages (pp: with pp; [pynvim]);
-    perlEnv = perl.withPackages (pp: with pp; [NeovimExt MsgPackRaw]);
-    # Same host_prog setup that nixpkgs's neovim wrapper generates
-    providers = lib.concatStringsSep ";" [
-      "vim.g.python3_host_prog=[[${python}/bin/python3]]"
-      "vim.g.node_host_prog=[[${neovim-node-client}/bin/neovim-node-host]]"
-      "vim.g.perl_host_prog=[[${perlEnv}/bin/perl]]"
-    ];
-    path =
-      [
+  paths = [ neovim-unwrapped ];
+  buildInputs = [ makeWrapper ];
+  postBuild =
+    let
+      python = python3.withPackages (pp: with pp; [ pynvim ]);
+      perlEnv = perl.withPackages (
+        pp: with pp; [
+          NeovimExt
+          MsgPackRaw
+        ]
+      );
+      # Same host_prog setup that nixpkgs's neovim wrapper generates
+      providers = lib.concatStringsSep ";" [
+        "vim.g.python3_host_prog=[[${python}/bin/python3]]"
+        "vim.g.node_host_prog=[[${neovim-node-client}/bin/neovim-node-host]]"
+        "vim.g.perl_host_prog=[[${perlEnv}/bin/perl]]"
+      ];
+      path = [
         curl
         fd
         git
@@ -77,13 +82,14 @@ symlinkJoin {
         wl-clipboard
         xclip
       ];
-  in ''
-    wrapProgram $out/bin/nvim \
-      --suffix PATH : ${lib.makeBinPath path} \
-      --add-flags '--cmd "lua ${providers}"'
+    in
+    ''
+      wrapProgram $out/bin/nvim \
+        --suffix PATH : ${lib.makeBinPath path} \
+        --add-flags '--cmd "lua ${providers}"'
 
-    # Link vi and vim to the wrapped nvim
-    ln -s nvim $out/bin/vim
-    ln -s nvim $out/bin/vi
-  '';
+      # Link vi and vim to the wrapped nvim
+      ln -s nvim $out/bin/vim
+      ln -s nvim $out/bin/vi
+    '';
 }

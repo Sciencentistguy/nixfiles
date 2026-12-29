@@ -1,9 +1,9 @@
 # Ships atlas's journal to Loki in the grafana container on shiva, with the same
 # labels as shiva's Alloy (homelab repository, shiva/etc/alloy/config.alloy).
-{...}: {
+{ ... }: {
   services.alloy = {
     enable = true;
-    extraFlags = ["--disable-reporting"];
+    extraFlags = [ "--disable-reporting" ];
   };
 
   environment.etc."alloy/config.alloy".text = ''

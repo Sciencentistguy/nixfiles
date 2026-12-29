@@ -1,3 +1,3 @@
-{pkgs, ...}: {
-  environment.systemPackages = with pkgs; [logiops];
+{ pkgs, ... }: {
+  environment.systemPackages = with pkgs; [ logiops ];
 }

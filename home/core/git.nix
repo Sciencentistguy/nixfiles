@@ -3,7 +3,8 @@
   pkgs,
   home-manager,
   ...
-}: {
+}:
+{
   programs.git = {
     enable = true;
     ignores = [

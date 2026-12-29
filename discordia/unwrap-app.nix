@@ -3,8 +3,9 @@
 {
   python3,
   runCommand,
-}: package:
-runCommand "${package.name}-unwrapped-app" {inherit (package) meta;} ''
+}:
+package:
+runCommand "${package.name}-unwrapped-app" { inherit (package) meta; } ''
   cp -r ${package} $out
   chmod u+w $out
   chmod -R u+w $out/Applications

@@ -1,108 +1,161 @@
 {
   normal = [
     {
-      before = ["<leader>" "f"];
-      commands = ["editor.action.formatDocument"];
+      before = [
+        "<leader>"
+        "f"
+      ];
+      commands = [ "editor.action.formatDocument" ];
     }
     {
-      before = ["<F3>"];
-      commands = ["editor.action.formatDocument"];
-    }
-
-    {
-      before = ["<leader>" "e"];
-      commands = ["workbench.action.quickOpen"];
+      before = [ "<F3>" ];
+      commands = [ "editor.action.formatDocument" ];
     }
 
     {
-      before = ["K"];
-      commands = ["editor.action.showHover"];
+      before = [
+        "<leader>"
+        "e"
+      ];
+      commands = [ "workbench.action.quickOpen" ];
     }
 
     {
-      before = ["H"];
-      after = ["h"];
-    }
-    {
-      before = ["L"];
-      after = ["l"];
+      before = [ "K" ];
+      commands = [ "editor.action.showHover" ];
     }
 
     {
-      before = ["q" ":"];
-      after = [];
+      before = [ "H" ];
+      after = [ "h" ];
     }
     {
-      before = ["q" "?"];
-      after = [];
-    }
-    {
-      before = ["q" "/"];
-      after = [];
+      before = [ "L" ];
+      after = [ "l" ];
     }
 
     {
-      before = ["s"];
-      after = ["\"" "_" "d"];
+      before = [
+        "q"
+        ":"
+      ];
+      after = [ ];
     }
     {
-      before = ["s" "s"];
-      after = ["\"" "_" "d" "d"];
+      before = [
+        "q"
+        "?"
+      ];
+      after = [ ];
     }
     {
-      before = ["S"];
-      after = ["\"" "_" "D"];
-    }
-
-    {
-      before = ["0"];
-      after = ["^"];
-    }
-
-    {
-      before = ["Y"];
-      after = ["y" "$"];
-    }
-
-    {
-      before = ["<leader>" "<cr>"];
-      commands = [":nohl"];
+      before = [
+        "q"
+        "/"
+      ];
+      after = [ ];
     }
 
     {
-      before = ["<leader>" "l"];
-      commands = ["workbench.action.nextEditor"];
+      before = [ "s" ];
+      after = [
+        "\""
+        "_"
+        "d"
+      ];
     }
     {
-      before = ["<leader>" "h"];
-      commands = ["workbench.action.previousEditor"];
+      before = [
+        "s"
+        "s"
+      ];
+      after = [
+        "\""
+        "_"
+        "d"
+        "d"
+      ];
+    }
+    {
+      before = [ "S" ];
+      after = [
+        "\""
+        "_"
+        "D"
+      ];
     }
 
     {
-      before = ["]" "g"];
-      commands = ["editor.action.marker.next"];
-    }
-    {
-      before = ["[" "g"];
-      commands = ["editor.action.marker.prev"];
+      before = [ "0" ];
+      after = [ "^" ];
     }
 
     {
-      before = ["<leader>" "a" "c"];
-      commands = ["editor.action.quickFix"];
+      before = [ "Y" ];
+      after = [
+        "y"
+        "$"
+      ];
+    }
+
+    {
+      before = [
+        "<leader>"
+        "<cr>"
+      ];
+      commands = [ ":nohl" ];
+    }
+
+    {
+      before = [
+        "<leader>"
+        "l"
+      ];
+      commands = [ "workbench.action.nextEditor" ];
+    }
+    {
+      before = [
+        "<leader>"
+        "h"
+      ];
+      commands = [ "workbench.action.previousEditor" ];
+    }
+
+    {
+      before = [
+        "]"
+        "g"
+      ];
+      commands = [ "editor.action.marker.next" ];
+    }
+    {
+      before = [
+        "["
+        "g"
+      ];
+      commands = [ "editor.action.marker.prev" ];
+    }
+
+    {
+      before = [
+        "<leader>"
+        "a"
+        "c"
+      ];
+      commands = [ "editor.action.quickFix" ];
     }
   ];
 
   visual = [
     {
-      before = ["{"];
-      after = [];
+      before = [ "{" ];
+      after = [ ];
     }
     {
-      before = ["}"];
-      after = [];
+      before = [ "}" ];
+      after = [ ];
     }
   ];
 
-  insert = [];
+  insert = [ ];
 }

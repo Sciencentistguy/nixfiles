@@ -2,13 +2,17 @@
   pkgs,
   systemName,
   ...
-}: let
+}:
+let
   inherit (pkgs) lib;
-in {
+in
+{
   programs.alacritty.enable = true;
   # programs.alacritty.package = pkgs.callPackage ./alacritty.nix {};
   programs.alacritty.settings = {
-    env = {TERM = "alacritty";};
+    env = {
+      TERM = "alacritty";
+    };
     window = {
       dynamic_title = false;
       opacity = 0.85;
@@ -27,32 +31,28 @@ in {
         family = "IosevkaTerm Nerd Font";
         style = "Regular";
       };
-      size =
-        if systemName == "discordia"
-        then 15
-        else 14;
+      size = if systemName == "discordia" then 15 else 14;
       # scale_with_dpi = false;
     };
-    keyboard.bindings =
-      [
-        {
-          key = "Insert";
-          mods = "Shift";
-          action = "Paste";
-        }
-      ]
-      ++ lib.optionals (systemName == "discordia") [
-        {
-          key = "N";
-          mods = "Command";
-          action = "CreateNewWindow";
-        }
-        {
-          key = "Slash";
-          mods = "Command";
-          chars = "\\u001f"; # <c-_>, which neovim binds to toggle comments
-        }
-      ];
+    keyboard.bindings = [
+      {
+        key = "Insert";
+        mods = "Shift";
+        action = "Paste";
+      }
+    ]
+    ++ lib.optionals (systemName == "discordia") [
+      {
+        key = "N";
+        mods = "Command";
+        action = "CreateNewWindow";
+      }
+      {
+        key = "Slash";
+        mods = "Command";
+        chars = "\\u001f"; # <c-_>, which neovim binds to toggle comments
+      }
+    ];
     colors = {
       primary = {
         background = "#000000";

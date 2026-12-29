@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ./alloy.nix
     ./backup

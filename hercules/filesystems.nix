@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   # fileSystems.
   # "/nix/var/nix/builds" = {
   # device = "tmpfs";

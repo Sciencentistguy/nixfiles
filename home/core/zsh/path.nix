@@ -3,26 +3,27 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.zsh;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
-  pathList =
-    [
-      "/run/wrappers/bin" # Essential for sudo
-      "${config.home.homeDirectory}/.nix-profile/bin"
-      "/run/current-system/sw/bin"
-      "/nix/var/nix/profiles/default/bin"
-    ]
-    ++ lib.optional isDarwin "/opt/homebrew/bin"
-    ++ lib.optionals (!cfg.isNixOS) [
-      "/bin"
-      "/sbin"
-      "/usr/bin"
-      "/usr/sbin"
-      "/usr/local/bin"
-    ];
-in {
+  pathList = [
+    "/run/wrappers/bin" # Essential for sudo
+    "${config.home.homeDirectory}/.nix-profile/bin"
+    "/run/current-system/sw/bin"
+    "/nix/var/nix/profiles/default/bin"
+  ]
+  ++ lib.optional isDarwin "/opt/homebrew/bin"
+  ++ lib.optionals (!cfg.isNixOS) [
+    "/bin"
+    "/sbin"
+    "/usr/bin"
+    "/usr/sbin"
+    "/usr/local/bin"
+  ];
+in
+{
   options.zsh.isNixOS = lib.mkOption {
     type = lib.types.bool;
     default = true;

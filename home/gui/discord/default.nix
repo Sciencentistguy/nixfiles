@@ -3,10 +3,13 @@
   lib,
   inputs,
   ...
-}: {
-  home.packages = let
-    # discord = pkgs.callPackage ./discord.nix {};
-  in [pkgs.discord];
+}:
+{
+  home.packages =
+    let
+      # discord = pkgs.callPackage ./discord.nix {};
+    in
+    [ pkgs.discord ];
 
   home.file.".config/discord/settings.json" = {
     force = true;

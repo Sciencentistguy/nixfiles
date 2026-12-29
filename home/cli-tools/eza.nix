@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   programs.eza = {
     enable = true;
   };

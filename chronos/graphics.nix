@@ -1,7 +1,7 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.graphics = {
     enable = true;
@@ -39,7 +39,7 @@
   # NixOS's udev rule check also matches the commented-out `usb_id` and
   # `usb-db` program calls, so ship the rules without comments
   services.udev.packages = [
-    (pkgs.runCommand "argyllcms-udev-rules" {} ''
+    (pkgs.runCommand "argyllcms-udev-rules" { } ''
       mkdir -p $out/lib/udev/rules.d
       grep -v '^#' ${pkgs.argyllcms}/etc/udev/rules.d/55-Argyll.rules \
         > $out/lib/udev/rules.d/55-Argyll.rules

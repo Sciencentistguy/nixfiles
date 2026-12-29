@@ -1,4 +1,5 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   wine = pkgs.wineWow64Packages.stable;
 
   installer = pkgs.requireFile rec {
@@ -13,7 +14,7 @@
 
   dolby-reference-player = pkgs.writeShellApplication {
     name = "dolby-reference-player";
-    runtimeInputs = [wine];
+    runtimeInputs = [ wine ];
     text = ''
       export WINEPREFIX="''${XDG_DATA_HOME:-$HOME/.local/share}/wineprefixes/dolby-reference-player"
       export WINEDEBUG=''${WINEDEBUG:--all}
@@ -27,12 +28,16 @@
       wine "$app/''${1:-drpv.exe}" "''${@:2}"
     '';
   };
-in {
-  home.packages = [dolby-reference-player];
+in
+{
+  home.packages = [ dolby-reference-player ];
 
   xdg.desktopEntries.dolby-reference-player = {
     name = "Dolby Reference Player";
     exec = "dolby-reference-player";
-    categories = ["AudioVideo" "Player"];
+    categories = [
+      "AudioVideo"
+      "Player"
+    ];
   };
 }

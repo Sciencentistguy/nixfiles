@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   imports = [
     ./alt-tab.nix
     ./audacity.nix
@@ -16,7 +16,8 @@
 
   environment.shells = with pkgs; [
     bashInteractive
-    zsh ];
+    zsh
+  ];
 
   environment.systemPackages = with pkgs; [
     vim

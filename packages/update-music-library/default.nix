@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation {
     sha256 = "sha256-IyGbfxa71hHeAQsI+NEns8+OGEyVgYWQTm4PQzYqTGA=";
   };
 
-  nativeBuildInputs = [makeWrapper];
+  nativeBuildInputs = [ makeWrapper ];
 
   dontConfigure = true;
   dontBuild = true;
@@ -28,7 +28,14 @@ stdenvNoCC.mkDerivation {
 
   postFixup = ''
     wrapProgram $out/bin/update-music-library \
-      --set PATH ${lib.makeBinPath [hostname openssh rsync tailscale]}
+      --set PATH ${
+        lib.makeBinPath [
+          hostname
+          openssh
+          rsync
+          tailscale
+        ]
+      }
   '';
 
   meta = with lib; {

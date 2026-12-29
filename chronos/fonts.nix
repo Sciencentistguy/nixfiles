@@ -2,8 +2,10 @@
   pkgs,
   flakePkgs,
   ...
-}: {
-  fonts.packages = with pkgs;
+}:
+{
+  fonts.packages =
+    with pkgs;
     [
       corefonts
       carlito
@@ -21,7 +23,7 @@
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      monospace = ["Iosevka"];
+      monospace = [ "Iosevka" ];
     };
   };
 }

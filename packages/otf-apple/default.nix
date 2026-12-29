@@ -26,7 +26,7 @@ stdenv.mkDerivation {
     })
   ];
 
-  nativeBuildInputs = [_7zz];
+  nativeBuildInputs = [ _7zz ];
 
   sourceRoot = "./";
 

@@ -2,7 +2,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./hardware.nix
     ./services
@@ -31,7 +32,7 @@
   };
 
   # system-wide text editor
-  environment.systemPackages = with pkgs; [vim];
+  environment.systemPackages = with pkgs; [ vim ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

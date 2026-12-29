@@ -1,3 +1,3 @@
-{pkgs, ...}: {
-  home.packages = with pkgs; [makemkv];
+{ pkgs, ... }: {
+  home.packages = with pkgs; [ makemkv ];
 }

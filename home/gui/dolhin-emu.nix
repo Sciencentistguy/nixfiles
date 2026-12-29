@@ -1,3 +1,3 @@
-{pkgs, ...}: {
-  home.packages = with pkgs; [dolphin-emu];
+{ pkgs, ... }: {
+  home.packages = with pkgs; [ dolphin-emu ];
 }

@@ -3,9 +3,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   mpdSocket = "/run/user/${toString config.home.uid}/mpd/socket";
-in {
+in
+{
   services.mpd.enable = true;
   services.mpd.network.listenAddress = mpdSocket;
   services.mpd.musicDirectory = "/media/Music";
@@ -65,9 +67,10 @@ in {
       patches = builtins.filter (
         patch: !lib.hasSuffix "10718bbfb69ad54d54324d3e4e86514815d4245c.patch" (toString patch)
       ) (old.patches or [ ]);
-    })).override {
-      visualizerSupport = true;
-    };
+    })).override
+      {
+        visualizerSupport = true;
+      };
   programs.ncmpcpp.settings = {
     mpd_host = mpdSocket;
     visualizer_fps = 165;

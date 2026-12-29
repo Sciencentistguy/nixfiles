@@ -1,10 +1,13 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   users.users = {
     jamie = {
       uid = 1000;
       group = "jamie";
       shell = pkgs.zsh;
-      extraGroups = ["wheel" "docker"];
+      extraGroups = [
+        "wheel"
+        "docker"
+      ];
       isNormalUser = true;
       linger = true;
     };
@@ -18,7 +21,9 @@
     jamie = {
       gid = 1000;
     };
-    nxcl = {gid = 100033;};
+    nxcl = {
+      gid = 100033;
+    };
   };
 
   security.sudo.wheelNeedsPassword = false;
@@ -27,6 +32,6 @@
     fsType = "tmpfs";
     device = "tmpfs";
     mountPoint = "/home/jamie/ScratchArea";
-    options = ["size=16G"];
+    options = [ "size=16G" ];
   };
 }

@@ -1,3 +1,3 @@
-{...}: {
+{ ... }: {
   virtualisation.docker.enable = true;
 }

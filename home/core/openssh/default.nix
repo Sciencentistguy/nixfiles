@@ -1,10 +1,12 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   open-sus-sh = pkgs.openssh.overrideAttrs (oldAttrs: {
-    patches = oldAttrs.patches or [] ++ [./sussh.patch];
+    patches = oldAttrs.patches or [ ] ++ [ ./sussh.patch ];
     dontCheck = true;
-    checkTarget = [];
+    checkTarget = [ ];
   });
-in {
+in
+{
   programs.ssh = {
     enable = true;
     package = open-sus-sh;

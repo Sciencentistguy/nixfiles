@@ -2,9 +2,10 @@
   pkgs,
   homeManagerStateVersion,
   ...
-}: {
+}:
+{
   users = {
-    groups.borg = {};
+    groups.borg = { };
     users.borg = {
       isSystemUser = true;
       group = "borg";
@@ -21,7 +22,7 @@
     programs.atuin = {
       enable = true;
       enableZshIntegration = true;
-      flags = ["--disable-up-arrow"];
+      flags = [ "--disable-up-arrow" ];
     };
     programs.starship = {
       enable = true;
@@ -33,7 +34,10 @@
         };
       };
     };
-    home.packages = with pkgs; [borgbackup rclone];
+    home.packages = with pkgs; [
+      borgbackup
+      rclone
+    ];
     programs.zsh = {
       enable = true;
       autosuggestion.enable = true;

@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ./base.nix
     ./config.nix

@@ -1,3 +1,3 @@
-{flakePkgs, ...}: {
-  home.packages = with flakePkgs; [rmdirall];
+{ flakePkgs, ... }: {
+  home.packages = with flakePkgs; [ rmdirall ];
 }

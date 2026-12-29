@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   programs.coolercontrol.enable = true;
 
   # The H150i Pro controller periodically stops answering USB requests, after which
@@ -8,8 +8,12 @@
   # mid-reset and wedges it again.
   systemd.services.coolercontrold-usb-recovery = {
     description = "Reset the H150i USB device when CoolerControl loses it";
-    wantedBy = ["multi-user.target"];
-    path = with pkgs; [systemd coreutils gnugrep];
+    wantedBy = [ "multi-user.target" ];
+    path = with pkgs; [
+      systemd
+      coreutils
+      gnugrep
+    ];
     serviceConfig = {
       Restart = "always";
       RestartSec = 5;

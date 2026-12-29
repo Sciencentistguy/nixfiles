@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   programs.reel = {
     enable = true;
     settings = {

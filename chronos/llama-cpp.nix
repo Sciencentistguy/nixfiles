@@ -3,30 +3,37 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   inherit (config.services.llama-cpp) settings;
 
   # Only build kernels for the RTX 3090
-  cudaPackages = pkgs.cudaPackages.overrideScope (_: prev: {
-    flags = prev.flags // {cmakeCudaArchitecturesString = "86";};
-  });
+  cudaPackages = pkgs.cudaPackages.overrideScope (
+    _: prev: {
+      flags = prev.flags // {
+        cmakeCudaArchitecturesString = "86";
+      };
+    }
+  );
   # nixpkgs' 1.1.1 predates Muse Glimmer 1.5 support (b13489)
   llama-cpp =
     (pkgs.llama-cpp.override {
       cudaSupport = true;
       inherit cudaPackages;
-    }).overrideAttrs {
-      version = "1.2.0-b13723";
-      src = pkgs.fetchFromGitHub {
-        owner = "ggml-org";
-        repo = "llama.cpp";
-        tag = "b13723";
-        hash = "sha256-PjM1b098xAUUytLai1esZr/CNAMSfXfZEHOZk3+cN1M=";
+    }).overrideAttrs
+      {
+        version = "1.2.0-b13723";
+        src = pkgs.fetchFromGitHub {
+          owner = "ggml-org";
+          repo = "llama.cpp";
+          tag = "b13723";
+          hash = "sha256-PjM1b098xAUUytLai1esZr/CNAMSfXfZEHOZk3+cN1M=";
+        };
+        npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
       };
-      npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
-    };
 
-  fetchHuggingFace = repo: rev: name: hash:
+  fetchHuggingFace =
+    repo: rev: name: hash:
     pkgs.fetchurl {
       url = "https://huggingface.co/${repo}/resolve/${rev}/${name}";
       inherit name hash;
@@ -78,10 +85,11 @@
     sleep-idle-seconds = 300;
   };
 
-  modelsPreset = (pkgs.formats.ini {}).generate "llama-cpp-models.ini" (
-    {"*" = commonPreset;} // lib.mapAttrs (_: {model, ...}: {inherit model;}) models
+  modelsPreset = (pkgs.formats.ini { }).generate "llama-cpp-models.ini" (
+    { "*" = commonPreset; } // lib.mapAttrs (_: { model, ... }: { inherit model; }) models
   );
-in {
+in
+{
   services.llama-cpp = {
     enable = true;
     package = llama-cpp;
@@ -100,23 +108,24 @@ in {
       supportsReasoningEffort = true;
       thinkingFormat = "openai";
     };
-    models =
-      lib.mapAttrsToList (id: {name, ...}: {
-        inherit id name;
-        input = ["text" "image"];
-        contextWindow = commonPreset.ctx-size;
-        maxTokens = 32768;
-        reasoning = true;
-        # The model always reasons, and rejects any other level
-        thinkingLevelMap = {
-          off = null;
-          minimal = null;
-          low = "low";
-          medium = "medium";
-          high = "high";
-          xhigh = "xhigh";
-        };
-      })
-      models;
+    models = lib.mapAttrsToList (id: { name, ... }: {
+      inherit id name;
+      input = [
+        "text"
+        "image"
+      ];
+      contextWindow = commonPreset.ctx-size;
+      maxTokens = 32768;
+      reasoning = true;
+      # The model always reasons, and rejects any other level
+      thinkingLevelMap = {
+        off = null;
+        minimal = null;
+        low = "low";
+        medium = "medium";
+        high = "high";
+        xhigh = "xhigh";
+      };
+    }) models;
   };
 }

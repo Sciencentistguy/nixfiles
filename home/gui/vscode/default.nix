@@ -1,13 +1,16 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   clang-format-style = import ./clang-format.nix;
   bindings = import ./vim-bindings.nix;
-in {
+in
+{
   programs.vscode = {
     enable = true;
 
     # mutableExtensionsDir = true;
     profiles.default = {
-      extensions = with pkgs.vscode-extensions;
+      extensions =
+        with pkgs.vscode-extensions;
         [
           anthropic.claude-code
           tamasfe.even-better-toml
@@ -54,7 +57,7 @@ in {
         "editor.inlineSuggest.enabled" = true;
         "editor.minimap.enabled" = false;
         "editor.renderWhitespace" = "trailing";
-        "editor.rulers" = [100];
+        "editor.rulers" = [ 100 ];
         "extensions.autoCheckUpdates" = false;
         "extensions.autoUpdate" = "off";
         "files.autoGuessEncoding" = true;
@@ -84,7 +87,7 @@ in {
         # Nix
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "${pkgs.nil}/bin/nil";
-        "nix.serverSettings".nil.formatting.command = ["${pkgs.nixfmt}/bin/nixfmt"];
+        "nix.serverSettings".nil.formatting.command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
 
         # Vim
         "vim.enableNeovim" = true;
@@ -108,7 +111,8 @@ in {
         "shellcheck.executablePath" = "${pkgs.shellcheck}/bin/shellcheck";
 
         # Haskell
-        "haskell.serverExecutablePath" = "${pkgs.haskell-language-server}/bin/haskell-language-server-wrapper";
+        "haskell.serverExecutablePath" =
+          "${pkgs.haskell-language-server}/bin/haskell-language-server-wrapper";
         "files.autoSave" = "onFocusChange";
         "python.analysis.typeCheckingMode" = "strict";
 

@@ -15,7 +15,11 @@ stdenvNoCC.mkDerivation rec {
 
   version = "18_7";
 
-  nativeBuildInputs = [_7zz xar cpio];
+  nativeBuildInputs = [
+    _7zz
+    xar
+    cpio
+  ];
 
   unpackCmd = ''
     7zz x "$src"

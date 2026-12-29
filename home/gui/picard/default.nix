@@ -2,15 +2,17 @@
   pkgs,
   flakePkgs,
   ...
-}: let
-  drMeterOnSave = pkgs.runCommand "picard-dr-meter-on-save" {} ''
+}:
+let
+  drMeterOnSave = pkgs.runCommand "picard-dr-meter-on-save" { } ''
     mkdir $out
     cp ${./plugins/dr-meter-on-save/MANIFEST.toml} $out/MANIFEST.toml
     substitute ${./plugins/dr-meter-on-save/__init__.py} $out/__init__.py \
       --subst-var-by dr ${flakePkgs.dr-rs}/bin/dr
   '';
-in {
-  home.packages = with pkgs; [picard];
+in
+{
+  home.packages = with pkgs; [ picard ];
 
   xdg.dataFile."MusicBrainz/Picard/plugins3/dr-meter-on-save".source = drMeterOnSave;
 }

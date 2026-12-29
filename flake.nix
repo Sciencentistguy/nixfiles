@@ -121,34 +121,50 @@
       url = "github:edolstra/flake-compat";
       flake = false;
     };
-    flake-utils = {url = "github:numtide/flake-utils";};
+    flake-utils = {
+      url = "github:numtide/flake-utils";
+    };
   };
 
-  outputs = inputs @ {
-    self,
-    nixpkgs,
-    darwin,
-    home-manager,
-    flake-utils,
-    ...
-  }: let
-    nixpkgsConfig = {
-      config = {
-        allowUnfree = true;
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      darwin,
+      home-manager,
+      flake-utils,
+      ...
+    }:
+    let
+      nixpkgsConfig = {
+        config = {
+          allowUnfree = true;
+        };
+        overlays = [
+          # ...
+        ];
       };
-      overlays = [
-        # ...
-      ];
-    };
-    homeManagerStateVersion = "22.05";
-    flakePkgs' = system: let
-      # unpublishedModules only exists on Linux hosts and provides no packages;
-      # llm-agents is namespaced, so its many packages can't shadow others
-      packageInputs = builtins.filter (v: v ? packages && v.packages ? ${system}) (nixpkgs.lib.attrValues (removeAttrs inputs ["unpublishedModules" "llm-agents"]) ++ [self]);
+      homeManagerStateVersion = "22.05";
+      flakePkgs' =
+        system:
+        let
+          # unpublishedModules only exists on Linux hosts and provides no packages;
+          # llm-agents is namespaced, so its many packages can't shadow others
+          packageInputs = builtins.filter (v: v ? packages && v.packages ? ${system}) (
+            nixpkgs.lib.attrValues (
+              removeAttrs inputs [
+                "unpublishedModules"
+                "llm-agents"
+              ]
+            )
+            ++ [ self ]
+          );
+        in
+        nixpkgs.lib.foldl' (acc: v: acc // v.packages.${system}) { } packageInputs
+        // {
+          llm-agents = inputs.llm-agents.packages.${system};
+        };
     in
-      nixpkgs.lib.foldl' (acc: v: acc // v.packages.${system}) {} packageInputs
-      // {llm-agents = inputs.llm-agents.packages.${system};};
-  in
     {
       # Atlas - Server
       nixosConfigurations.atlas = nixpkgs.lib.nixosSystem rec {
@@ -174,7 +190,8 @@
               pkgs,
               home-manager,
               ...
-            }: {
+            }:
+            {
               home-manager.extraSpecialArgs = specialArgs;
               home-manager.backupFileExtension = ".hm-bak";
               home-manager.users.jamie = {
@@ -214,7 +231,8 @@
               pkgs,
               home-manager,
               ...
-            }: {
+            }:
+            {
               home-manager.extraSpecialArgs = specialArgs;
               home-manager.backupFileExtension = ".hm-bak";
               home-manager.users.jamie = {
@@ -254,7 +272,8 @@
               pkgs,
               home-manager,
               ...
-            }: {
+            }:
+            {
               home-manager.extraSpecialArgs = specialArgs;
               home-manager.backupFileExtension = ".hm-bak";
               home-manager.users.jamie = {
@@ -313,7 +332,8 @@
               home-manager,
               flakePkgs,
               ...
-            }: {
+            }:
+            {
               # `home-manager` config
               home-manager.extraSpecialArgs = specialArgs;
               home-manager.useGlobalPkgs = true;
@@ -342,27 +362,33 @@
         ];
       };
     }
-    // (flake-utils.lib.eachDefaultSystem (system: let
-      pkgs = nixpkgs.legacyPackages.${system};
-      pkgsUnfree = inputs.nixpkgs-unfree.legacyPackages.${system};
-      pkgsAllowUnfree = import nixpkgs ({inherit system;} // nixpkgsConfig);
-    in {
-      # `nix run activeconfig#<package>` works for unfree packages
-      legacyPackages = pkgsAllowUnfree // {flakePkgs = flakePkgs' system;};
+    // (flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = nixpkgs.legacyPackages.${system};
+        pkgsUnfree = inputs.nixpkgs-unfree.legacyPackages.${system};
+        pkgsAllowUnfree = import nixpkgs ({ inherit system; } // nixpkgsConfig);
+      in
+      {
+        # `nix run activeconfig#<package>` works for unfree packages
+        legacyPackages = pkgsAllowUnfree // {
+          flakePkgs = flakePkgs' system;
+        };
 
-      packages = rec {
-        extract = pkgsUnfree.callPackage ./packages/extract {};
-        sherlock = pkgs.callPackage ./packages/sherlock {};
-        otf-apple = pkgsUnfree.callPackage ./packages/otf-apple {};
-        ttf-ms-win11 = pkgsUnfree.callPackage ./packages/ttf-ms-win11 {};
-        search-edit = pkgs.callPackage ./packages/search-edit {};
-        apple-cursor-theme = pkgs.callPackage ./packages/apple-cursor-theme {};
-        update-music-library = pkgs.callPackage ./packages/update-music-library {};
-        asp = pkgs.callPackage ./packages/asp {};
-        minecraft-prometheus-exporter = pkgs.callPackage ./packages/minecraft-prometheus-exporter {};
-        adobe-dcp-camera-profiles = pkgs.callPackage ./packages/adobe-dcp-camera-profiles {};
-        helium-bin = pkgs.callPackage ./packages/helium-bin {};
-        linuxPackagesForArch = pkgsAllowUnfree.callPackage ./packages/linux-opt {};
-      };
-    }));
+        packages = rec {
+          extract = pkgsUnfree.callPackage ./packages/extract { };
+          sherlock = pkgs.callPackage ./packages/sherlock { };
+          otf-apple = pkgsUnfree.callPackage ./packages/otf-apple { };
+          ttf-ms-win11 = pkgsUnfree.callPackage ./packages/ttf-ms-win11 { };
+          search-edit = pkgs.callPackage ./packages/search-edit { };
+          apple-cursor-theme = pkgs.callPackage ./packages/apple-cursor-theme { };
+          update-music-library = pkgs.callPackage ./packages/update-music-library { };
+          asp = pkgs.callPackage ./packages/asp { };
+          minecraft-prometheus-exporter = pkgs.callPackage ./packages/minecraft-prometheus-exporter { };
+          adobe-dcp-camera-profiles = pkgs.callPackage ./packages/adobe-dcp-camera-profiles { };
+          helium-bin = pkgs.callPackage ./packages/helium-bin { };
+          linuxPackagesForArch = pkgsAllowUnfree.callPackage ./packages/linux-opt { };
+        };
+      }
+    ));
 }

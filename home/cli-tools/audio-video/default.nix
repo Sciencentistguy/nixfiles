@@ -5,10 +5,12 @@
   lib,
   systemName,
   ...
-}: {
-  home.packages = let
-    ffmpeg = flakePkgs.videoconverter.ffmpeg;
-  in
+}:
+{
+  home.packages =
+    let
+      ffmpeg = flakePkgs.videoconverter.ffmpeg;
+    in
     [
       flakePkgs.dr-rs
       flakePkgs.qobuz-identifier
@@ -20,9 +22,9 @@
       pkgs.ab-av1
       pkgs.mediainfo
 
-      (pkgs.callPackage ./plot-dovi.nix {inherit ffmpeg;})
+      (pkgs.callPackage ./plot-dovi.nix { inherit ffmpeg; })
 
-      (pkgs.callPackage ./mpv-search.nix {})
+      (pkgs.callPackage ./mpv-search.nix { })
 
       (pkgs.mkvtoolnix.override {
         withGUI = systemName == "chronos";
@@ -53,10 +55,19 @@
       ytdl-raw-options = "cookies-from-browser=firefox";
       # no-audio-display = true; # see below; https://github.com/nix-community/home-manager/issues/8201
     };
-    scripts = with pkgs.mpvScripts; [mpris quality-menu autocrop blacklistExtensions];
+    scripts = with pkgs.mpvScripts; [
+      mpris
+      quality-menu
+      autocrop
+      blacklistExtensions
+    ];
 
     # Exclude cover art when playing folders
-    scriptOpts.blacklist_extensions.blacklist = lib.strings.concatStringsSep "," ["jpg" "png" "jpeg"];
+    scriptOpts.blacklist_extensions.blacklist = lib.strings.concatStringsSep "," [
+      "jpg"
+      "png"
+      "jpeg"
+    ];
 
     bindings = {
       F = "script-binding quality_menu/video_formats_toggle";

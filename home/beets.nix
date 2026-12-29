@@ -2,7 +2,8 @@
   pkgs,
   flakePkgs,
   ...
-}: {
+}:
+{
   programs.beets.enable = true;
   programs.beets.package = pkgs.beets;
 
@@ -28,8 +29,8 @@
     # fetchart.minwidth = 1000;
     fetchart.sources = [
       "filesystem"
-      {coverart = "release";}
-      {coverart = "releasegroup";}
+      { coverart = "release"; }
+      { coverart = "releasegroup"; }
     ];
     import.timid = true;
     replaygain = {

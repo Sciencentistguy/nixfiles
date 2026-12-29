@@ -13,7 +13,7 @@ stdenv.mkDerivation {
     sha256 = "1djknxnzbdy5f1ig3rdfw6avy8vz70zql58hg0pyz4npvdmc2jv8";
   };
 
-  nativeBuildInputs = [_7zz];
+  nativeBuildInputs = [ _7zz ];
 
   unpackCmd = ''
     7zz x "$src" sources/install.wim

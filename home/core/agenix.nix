@@ -2,6 +2,7 @@
   pkgs,
   flakePkgs,
   ...
-}: {
-  home.packages = with flakePkgs; [agenix];
+}:
+{
+  home.packages = with flakePkgs; [ agenix ];
 }

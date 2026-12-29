@@ -2,7 +2,8 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.zsh.environment-variables;
 
   default-env = {
@@ -14,10 +15,11 @@
   };
 
   final-env = default-env // cfg;
-in {
+in
+{
   options.zsh.environment-variables = lib.mkOption {
     type = lib.types.attrsOf lib.types.str;
-    default = {};
+    default = { };
     description = "Custom environment variables to be exported from .zshenv.";
   };
 

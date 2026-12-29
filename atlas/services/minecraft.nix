@@ -3,7 +3,8 @@
   flakePkgs,
   config,
   ...
-}: {
+}:
+{
   services.minecraft-servers = {
     enable = false;
     eula = true;

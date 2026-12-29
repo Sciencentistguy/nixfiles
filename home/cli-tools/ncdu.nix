@@ -1,3 +1,3 @@
-{pkgs, ...}: {
-  home.packages = with pkgs; [ncdu];
+{ pkgs, ... }: {
+  home.packages = with pkgs; [ ncdu ];
 }

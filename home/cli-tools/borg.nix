@@ -1,3 +1,3 @@
-{pkgs, ...} : {
-    home.packages = [pkgs.borgbackup];
+{ pkgs, ... }: {
+  home.packages = [ pkgs.borgbackup ];
 }

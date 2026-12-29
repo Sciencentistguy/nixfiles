@@ -3,7 +3,8 @@
   isNixOS,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./environment.nix
     ./aliases.nix
@@ -20,7 +21,7 @@
     source "$HOME/.zsh/environment.zsh"
   '';
 
-  home.packages = [pkgs.nix-your-shell];
+  home.packages = [ pkgs.nix-your-shell ];
 
   zsh.isNixOS = isNixOS;
 

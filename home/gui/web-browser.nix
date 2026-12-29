@@ -2,13 +2,15 @@
   pkgs,
   flakePkgs,
   ...
-}: let
+}:
+let
   nvidiaVaapiEnv = {
     LIBVA_DRIVER_NAME = "nvidia";
     NVD_BACKEND = "direct";
     MOZ_DISABLE_RDD_SANDBOX = "1";
   };
-in {
+in
+{
   programs.firefox = {
     enable = true;
     configPath = ".mozilla/firefox"; # explicitly use old default behaviour
@@ -30,5 +32,8 @@ in {
   home.sessionVariables = nvidiaVaapiEnv;
   systemd.user.sessionVariables = nvidiaVaapiEnv;
 
-  home.packages = [pkgs.google-chrome flakePkgs.helium];
+  home.packages = [
+    pkgs.google-chrome
+    flakePkgs.helium
+  ];
 }

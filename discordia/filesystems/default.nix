@@ -2,8 +2,13 @@
   config,
   lib,
   ...
-}: let
-  shares = ["ingest" "photos" "media"];
+}:
+let
+  shares = [
+    "ingest"
+    "photos"
+    "media"
+  ];
 
   # autofs mounts from whichever of these responds, preferring the LAN. The
   # tailscale address must be an IP: given the hostname, autofs picks it first.
@@ -29,9 +34,12 @@
 
   # autofs silently ignores mount points in /Volumes, so those are symlinks.
   mountRoot = "/System/Volumes/Data/mnt";
-in {
+in
+{
   environment.etc.auto_nfs.text = lib.concatMapStrings (share: ''
-    ${mountRoot}/${share} -${options} ${lib.concatMapStringsSep " " (server: "${server}:/storage/${share}") servers}
+    ${mountRoot}/${share} -${options} ${
+      lib.concatMapStringsSep " " (server: "${server}:/storage/${share}") servers
+    }
   '') shares;
 
   environment.etc.auto_master = {
@@ -43,7 +51,7 @@ in {
       /- auto_nfs
     '';
     # The stock file, which macOS updates can restore
-    knownSha256Hashes = ["b2aac03248e8f229c703561f5bb059f9be491e5db9f447692398d775a9fb12a5"];
+    knownSha256Hashes = [ "b2aac03248e8f229c703561f5bb059f9be491e5db9f447692398d775a9fb12a5" ];
   };
 
   # The maps live in /nix, which is not mounted yet when macOS starts autofs.

@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation rec {
     libarchive
     m4
   ];
-  nativeBuildInputs = [asciidoc];
+  nativeBuildInputs = [ asciidoc ];
 
   installPhase = ''
     install -Dm755 asp $out/bin/asp

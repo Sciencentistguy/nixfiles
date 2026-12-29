@@ -1,11 +1,20 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   sample_rate_cfg = {
     "context.properties" = {
       "default.clock.rate" = 48000;
-      "default.clock.allowed-rates" = [44100 48000 88200 96000 176400 192000];
+      "default.clock.allowed-rates" = [
+        44100
+        48000
+        88200
+        96000
+        176400
+        192000
+      ];
     };
   };
-in {
+in
+{
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -31,15 +40,18 @@ in {
       "98-sample-rates" = sample_rate_cfg;
     };
   };
-  environment.systemPackages = with pkgs; [easyeffects qpwgraph];
+  environment.systemPackages = with pkgs; [
+    easyeffects
+    qpwgraph
+  ];
 
   # graphical-session.target can outlive a Plasma logout, so XDG autostart entries ordered on
   # it start alongside KWin on the next login and crash before its Wayland socket exists
   systemd.user.services.easyeffects = {
     description = "Easy Effects";
-    wantedBy = ["plasma-workspace.target"];
-    after = ["plasma-workspace.target"];
-    partOf = ["plasma-workspace.target"];
+    wantedBy = [ "plasma-workspace.target" ];
+    after = [ "plasma-workspace.target" ];
+    partOf = [ "plasma-workspace.target" ];
     serviceConfig = {
       ExecStart = "${pkgs.easyeffects}/bin/easyeffects --hide-window --service-mode";
       Restart = "on-failure";

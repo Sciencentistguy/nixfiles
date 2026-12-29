@@ -3,7 +3,8 @@
   nixpkgsConfig,
   inputs,
   ...
-}: {
+}:
+{
   nixpkgs = nixpkgsConfig;
 
   # nix.enable = true;
@@ -18,7 +19,7 @@
 
   programs.zsh.variables.NIX_PATH = "/etc/nix/path";
 
-  nix.nixPath = ["/etc/nix/path"];
+  nix.nixPath = [ "/etc/nix/path" ];
   # the version of nixpkgs used to build the system
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
   environment.etc."nix/path/nixpkgs".source = inputs.nixpkgs;

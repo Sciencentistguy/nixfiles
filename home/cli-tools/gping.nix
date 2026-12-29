@@ -1,3 +1,3 @@
-{pkgs, ...}: {
-  home.packages = with pkgs; [gping];
+{ pkgs, ... }: {
+  home.packages = with pkgs; [ gping ];
 }
