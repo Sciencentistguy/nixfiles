@@ -160,7 +160,7 @@ require("lazy").setup({
                 haskell = { "ormolu" },
                 json = { "prettier_json" },
                 lua = { "stylua" },
-                nix = { "alejandra" },
+                nix = { "nixfmt" },
                 python = { "ruff_format" },
                 rust = { "rustfmt" },
                 sh = { "shfmt" },

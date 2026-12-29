@@ -15,7 +15,6 @@ in {
           haskell.haskell
           jnoortheen.nix-ide
           justusadam.language-haskell
-          kamadorueda.alejandra
           ms-python.python
           ms-python.vscode-pylance
           ms-vscode.cpptools
@@ -85,6 +84,7 @@ in {
         # Nix
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "${pkgs.nil}/bin/nil";
+        "nix.serverSettings".nil.formatting.command = ["${pkgs.nixfmt}/bin/nixfmt"];
 
         # Vim
         "vim.enableNeovim" = true;

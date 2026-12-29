@@ -25,7 +25,7 @@
     privileged = true;
   };
 
-  environment.systemPackages = with pkgs; [alejandra git eza];
+  environment.systemPackages = with pkgs; [nixfmt git eza];
 
   security.pam.services.sshd.allowNullPassword = true;
 

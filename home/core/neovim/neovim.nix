@@ -1,5 +1,4 @@
 {
-  alejandra,
   clang-tools,
   curl,
   fd,
@@ -12,6 +11,7 @@
   neovim-unwrapped, # flake
   neovim-node-client,
   nil, # flake
+  nixfmt,
   ormolu,
   perl,
   python3,
@@ -58,7 +58,7 @@ symlinkJoin {
 
         # Formatters
         stylua
-        alejandra
+        nixfmt
         prettier
         shfmt
         rustfmt
