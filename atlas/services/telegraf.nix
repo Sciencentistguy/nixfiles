@@ -12,11 +12,14 @@
         flush_interval = "10s";
       };
 
+      # Reads /etc/credstore.encrypted/telegraf.<name>
+      secretstores.systemd = [ { id = "systemd"; } ];
+
       outputs = {
         influxdb_v2 = {
           urls = [ "http://influxdb.axolotl-shark.ts.net:8086" ];
 
-          token = "\${INFLUXDB_TOKEN}";
+          token = "@{systemd:influx_token}";
 
           organization = "quigley.xyz";
           bucket = "telegraf";
@@ -81,9 +84,9 @@
         };
       };
     };
-
-    environmentFiles = [ /secrets/influxdb_token ];
   };
+
+  systemd.services.telegraf.serviceConfig.ImportCredential = "telegraf.*";
 
   systemd.services.telegraf.path = with pkgs; [
     lm_sensors
