@@ -62,6 +62,14 @@ fi
 
 if (( $+commands[atuin] )); then
     eval "$(atuin init zsh --disable-up-arrow)"
+
+    # The daemon only saves a command once it ends, so closing the terminal
+    # would lose whatever is still running (e.g. nix develop)
+    _atuin_zshexit() {
+        [[ -n "${ATUIN_HISTORY_ID:-}" ]] || return 0
+        atuin history end --hook --exit 129 -- "$ATUIN_HISTORY_ID" </dev/null &>/dev/null &!
+    }
+    add-zsh-hook zshexit _atuin_zshexit
 fi
 
 if (( $+commands[nix-your-shell] )); then
