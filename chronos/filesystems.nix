@@ -55,6 +55,8 @@
         "x-systemd.automount"
         "nofail"
         "x-systemd.device-timeout=15s"
+        "x-systemd.before=remote-fs.target"
+        "x-systemd.after=tailscaled.service"
       ];
     };
     "/photos" = {
@@ -65,6 +67,8 @@
         "x-systemd.automount"
         "nofail"
         "x-systemd.device-timeout=15s"
+        "x-systemd.before=remote-fs.target"
+        "x-systemd.after=tailscaled.service"
       ];
     };
     "/media" = {
@@ -75,6 +79,8 @@
         "x-systemd.automount"
         "nofail"
         "x-systemd.device-timeout=15s"
+        "x-systemd.before=remote-fs.target"
+        "x-systemd.after=tailscaled.service"
       ];
     };
     "/data" = {
@@ -85,6 +91,8 @@
         "x-systemd.automount"
         "nofail"
         "x-systemd.device-timeout=15s"
+        "x-systemd.before=remote-fs.target"
+        "x-systemd.after=tailscaled.service"
       ];
     };
     # "/nix/var/nix/builds" = {
