@@ -34,6 +34,13 @@ in
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
+  # plasmashell can hang on logout, holding up shutdown for its default 40s stop timeout.
+  systemd.user.services.plasma-plasmashell = {
+    overrideStrategy = "asDropin";
+    enableDefaultPath = false;
+    serviceConfig.TimeoutStopSec = 5;
+  };
+
   environment.variables.NIXOS_OZONE_WL = "1"; # run Electron/Chromium apps natively on Wayland
 
   systemd.targets.sleep.enable = false;
