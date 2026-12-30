@@ -1,6 +1,5 @@
 {
   config,
-  flakePkgs,
   inputs,
   pkgs,
   ...
@@ -49,10 +48,7 @@
   };
 
   # system-wide packages
-  environment.systemPackages = [
-    pkgs.vim
-    flakePkgs.llm-agents.codex
-  ];
+  environment.systemPackages = [ pkgs.vim ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

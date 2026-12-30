@@ -88,6 +88,45 @@ let
   modelsPreset = (pkgs.formats.ini { }).generate "llama-cpp-models.ini" (
     { "*" = commonPreset; } // lib.mapAttrs (_: { model, ... }: { inherit model; }) models
   );
+
+  baseUrl = "http://${settings.host}:${toString settings.port}/v1";
+  # The model always reasons, and rejects any other level
+  reasoningLevels = [
+    "low"
+    "medium"
+    "high"
+    "xhigh"
+  ];
+
+  codexCatalog = (pkgs.formats.json { }).generate "codex-models.json" {
+    models = lib.imap0 (priority: slug: {
+      inherit slug priority;
+      display_name = models.${slug}.name;
+      base_instructions = "You are a coding agent running in the Codex CLI. Work in the user's workspace with the provided tools until their request is complete, verify your changes, and report the outcome concisely.";
+      context_window = commonPreset.ctx-size;
+      input_modalities = [
+        "text"
+        "image"
+      ];
+      default_reasoning_level = "medium";
+      supported_reasoning_levels = map (effort: {
+        inherit effort;
+        description = "${effort} reasoning effort";
+      }) reasoningLevels;
+      # Without this, Codex doesn't send the reasoning effort at all
+      supports_reasoning_summaries = true;
+      supports_parallel_tool_calls = false;
+      support_verbosity = false;
+      shell_type = "default";
+      truncation_policy = {
+        mode = "bytes";
+        limit = 10000;
+      };
+      experimental_supported_tools = [ ];
+      supported_in_api = true;
+      visibility = "list";
+    }) (lib.attrNames models);
+  };
 in
 {
   services.llama-cpp = {
@@ -101,7 +140,7 @@ in
   };
 
   home-manager.users.jamie.programs.pi-coding-agent.models.providers.llama-cpp = {
-    baseUrl = "http://${settings.host}:${toString settings.port}/v1";
+    inherit baseUrl;
     api = "openai-completions";
     apiKey = "unused"; # pi hides models without one
     compat = {
@@ -117,15 +156,28 @@ in
       contextWindow = commonPreset.ctx-size;
       maxTokens = 32768;
       reasoning = true;
-      # The model always reasons, and rejects any other level
       thinkingLevelMap = {
         off = null;
         minimal = null;
-        low = "low";
-        medium = "medium";
-        high = "high";
-        xhigh = "xhigh";
-      };
+      }
+      // lib.genAttrs reasoningLevels lib.id;
     }) models;
+  };
+
+  home-manager.users.jamie.programs.codex = {
+    enable = true;
+    settings = {
+      model = "muse-glimmer-1.5";
+      model_provider = "llama-cpp";
+      model_catalog_json = "${codexCatalog}";
+      model_reasoning_effort = "xhigh";
+      model_reasoning_summary = "detailed";
+      show_raw_agent_reasoning = true;
+      model_providers.llama-cpp = {
+        name = "llama.cpp";
+        base_url = baseUrl;
+        wire_api = "responses";
+      };
+    };
   };
 }
