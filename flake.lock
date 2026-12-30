@@ -1265,8 +1265,8 @@
     },
     "unpublishedModules": {
       "locked": {
-        "lastModified": 1798641120,
-        "narHash": "sha256-EtNtGeMmPUBMB4u1U1XFCJj3o+9dd7UYU3wmKrqxHiE=",
+        "lastModified": 1798641654,
+        "narHash": "sha256-vN36sZv/9Jmi7+RQKs/ZHAbKch3y1gIhQnXuffeI9xk=",
         "path": "/home/jamie/Git/unpublished-modules",
         "type": "path"
       },
