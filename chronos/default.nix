@@ -17,6 +17,7 @@
     ./filesystems.nix
     ./fonts.nix
     ./gpg.nix
+    ./gpu-tuning.nix
     ./graphics.nix
     ./i18n.nix
     ./kernel.nix
