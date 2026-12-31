@@ -73,9 +73,10 @@ let
     cache-type-v = "q8_0";
     no-mmproj-offload = true;
 
-    # Benchmarked at ~2x the speed of no drafting; 8 and 15 were no faster
+    # Over 2x the speed of no drafting. 6 beat 4 on reverse engineering prompts;
+    # 8 and 15 are faster at explaining code, but slower at writing it
     spec-type = "draft-dflash2";
-    spec-draft-n-max = 4;
+    spec-draft-n-max = 6;
 
     temp = 1.0;
     top-p = 0.95;
